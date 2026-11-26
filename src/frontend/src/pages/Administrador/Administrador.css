@@ -1,0 +1,941 @@
+/* ========================================
+   ESTRUTURA PRINCIPAL
+======================================== */
+
+.administrador-container {
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+
+  display: flex;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background-color: #10121f;
+  color: #f4f4f7;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 20px;
+}
+
+/* ========================================
+   TAMANHO MÍNIMO DA FONTE
+======================================== */
+
+/*
+   Todo texto dentro do administrador terá
+   pelo menos 20px.
+
+   Títulos possuem regras específicas abaixo
+   para preservar a hierarquia visual.
+*/
+
+.administrador-container * {
+  font-size: max(20px, 1em) !important;
+}
+
+/* Hierarquia dos títulos */
+
+.administrador-container h1 {
+  font-size: 32px !important;
+  line-height: 1.3;
+}
+
+.administrador-container h2 {
+  font-size: 28px !important;
+  line-height: 1.35;
+}
+
+.administrador-container h3 {
+  font-size: 24px !important;
+  line-height: 1.4;
+}
+
+.administrador-container h4,
+.administrador-container h5,
+.administrador-container h6 {
+  font-size: 22px !important;
+  line-height: 1.4;
+}
+
+/* ========================================
+   BARRA LATERAL
+======================================== */
+
+.administrador-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+
+  width: 250px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 18px 18px 16px;
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background-color: #1a1d30;
+  border-right: 1px solid #343850;
+
+  z-index: 1000;
+
+  scrollbar-width: thin;
+  scrollbar-color: #343850 transparent;
+}
+
+/* ========================================
+   CABEÇALHO DA SIDEBAR
+======================================== */
+
+.administrador-sidebar-top {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  margin-bottom: 26px;
+  padding: 0;
+
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.administrador-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 50px;
+  width: 50px;
+  min-width: 50px;
+
+  margin: 0;
+  padding: 0;
+}
+
+.administrador-logo {
+  display: block;
+
+  width: 50px;
+  height: 50px;
+  max-width: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+/* ========================================
+   PERFIL
+======================================== */
+
+.administrador-perfil {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  flex: 1 1 auto;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+.administrador-avatar {
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 42px;
+  box-sizing: border-box;
+
+  border-radius: 50%;
+  background-color: #252a45;
+}
+
+.administrador-perfil .profile-photo {
+  display: block;
+  overflow: hidden;
+  object-fit: cover;
+}
+
+.administrador-perfil .profile-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #7178df;
+  color: #9ca2ef;
+
+  font-size: 20px !important;
+  font-weight: 600;
+}
+
+.administrador-nome {
+  display: block;
+
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #f4f4f7;
+
+  font-size: 20px !important;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ========================================
+   DIVISÓRIA OPCIONAL
+======================================== */
+
+.administrador-divisoria {
+  display: none;
+}
+
+/* ========================================
+   MENU LATERAL
+======================================== */
+
+.administrador-menu {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+  margin-top: 0;
+
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.administrador-menu-item {
+  width: 100%;
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  padding: 8px 10px;
+
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #b8bac9;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 20px !important;
+  font-weight: 400;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+/* ========================================
+   ÍCONES DO MENU
+======================================== */
+
+.administrador-menu-item .menu-icone,
+.administrador-sair .menu-icone {
+  width: 24px;
+  height: 24px;
+
+  flex-shrink: 0;
+  display: block;
+
+  padding: 0;
+  box-sizing: border-box;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  color: #9ca2c9;
+
+  transition: color 0.2s ease;
+}
+
+.administrador-menu-item svg,
+.administrador-sair svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   TEXTO DOS ITENS
+======================================== */
+
+.administrador-menu-item span,
+.administrador-sair span {
+  min-width: 0;
+}
+
+/* ========================================
+   HOVER
+======================================== */
+
+.administrador-menu-item:hover {
+  background: transparent;
+  color: #f4f4f7;
+}
+
+.administrador-menu-item:hover .menu-icone {
+  color: #c0a8f5;
+}
+
+/* ========================================
+   ITEM ATIVO
+======================================== */
+
+.administrador-menu-item.ativo {
+  background: transparent;
+  color: #f4f4f7;
+  font-weight: 600;
+}
+
+.administrador-menu-item.ativo .menu-icone {
+  color: #9ca2ef;
+}
+
+/* ========================================
+   ACESSIBILIDADE DO MENU
+======================================== */
+
+.administrador-menu-item:focus-visible,
+.administrador-sair:focus-visible {
+  outline: 2px solid #9ca2ef;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RODAPÉ E BOTÃO SAIR
+======================================== */
+
+.administrador-sidebar-footer {
+  flex-shrink: 0;
+
+  margin-top: auto;
+  padding-top: 14px;
+
+  border-top: 1px solid #343850;
+}
+
+.administrador-sair {
+  width: 100%;
+  min-height: 54px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+  padding: 10px;
+
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #d6a6e8;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 20px !important;
+  font-weight: 400;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.administrador-sair .menu-icone {
+  color: #d6a6e8;
+}
+
+.administrador-sair:hover {
+  background: transparent;
+  color: #f4f4f7;
+}
+
+.administrador-sair:hover .menu-icone {
+  color: #f4f4f7;
+}
+
+/* ========================================
+   ÁREA PRINCIPAL
+======================================== */
+
+.administrador-conteudo {
+  width: calc(100% - 250px);
+  height: 100vh;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin-left: 250px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  background-color: #10121f;
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.administrador-header {
+  width: 100%;
+  min-height: 100px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 40px;
+  box-sizing: border-box;
+
+  text-align: center;
+  border-bottom: 1px solid #343850;
+}
+
+.administrador-header h1 {
+  margin: 0;
+
+  color: #f4f4f7;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 32px !important;
+  font-weight: 600;
+
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ========================================
+   CABEÇALHO DAS PÁGINAS INTERNAS
+======================================== */
+
+.administrador-header.pagina-header {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.administrador-header.pagina-header h1 {
+  font-size: 32px !important;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* ========================================
+   ÁREA COM ROLAGEM
+======================================== */
+
+.administrador-conteudo-area {
+  flex: 1 1 auto;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior-y: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #343850 transparent;
+
+  background-color: #10121f;
+}
+
+/* ========================================
+   INÍCIO
+======================================== */
+
+.administrador-inicio {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 30px 40px;
+}
+
+/* ========================================
+   TRÊS COLUNAS DO INÍCIO
+======================================== */
+
+.administrador-inicio .inicio-colunas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+  width: 100%;
+}
+
+.administrador-inicio .inicio-coluna {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 320px;
+  padding: 20px 18px;
+  box-sizing: border-box;
+  border: 1px solid #343850;
+  border-radius: 12px;
+  background-color: #20243a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.administrador-inicio .inicio-coluna-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #343850;
+}
+
+.administrador-inicio .inicio-icone {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.administrador-inicio .inicio-icone-favoritos {
+  color: #7178df;
+  background-color: rgba(113, 120, 223, 0.15);
+}
+
+.administrador-inicio .inicio-icone-alunos {
+  color: #9ca2ef;
+  background-color: rgba(156, 162, 239, 0.12);
+}
+
+.administrador-inicio .inicio-icone-registros {
+  color: #d6a6e8;
+  background-color: rgba(214, 166, 232, 0.12);
+}
+
+.administrador-inicio .inicio-titulo-grupo {
+  min-width: 0;
+}
+
+.administrador-inicio .inicio-titulo-grupo h3 {
+  margin: 0;
+  color: #f4f4f7;
+  font-size: 20px !important;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.administrador-inicio .inicio-titulo-grupo p {
+  margin: 4px 0 0;
+  color: #b8bac9;
+  font-size: 14px !important;
+}
+
+.administrador-inicio .inicio-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.administrador-inicio .inicio-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(52, 56, 80, 0.6);
+}
+
+.administrador-inicio .inicio-item:last-child {
+  border-bottom: none;
+}
+
+.administrador-inicio .inicio-item-icone {
+  flex: 0 0 20px;
+  color: #9ca2ef;
+}
+
+.administrador-inicio .inicio-item-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.administrador-inicio .inicio-item-titulo {
+  color: #f4f4f7;
+  font-size: 15px !important;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.administrador-inicio .inicio-item-detalhe {
+  color: #b8bac9;
+  font-size: 13px !important;
+}
+
+.administrador-inicio .inicio-estado {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-height: 100px;
+  margin: 0;
+  padding: 16px 0;
+  color: #b8bac9;
+  font-size: 14px !important;
+}
+
+.administrador-inicio .inicio-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 12px 0 0;
+  border: none;
+  border-top: 1px solid #343850;
+  background: transparent;
+  color: #c0a8f5;
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 15px !important;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.administrador-inicio .inicio-link:hover {
+  color: #ffffff;
+}
+
+/* ========================================
+   PÁGINAS INTERNAS
+======================================== */
+
+.administrador-pagina {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 30px 40px;
+}
+
+.administrador-card-conteudo {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 30px;
+
+  background-color: #1a1d30;
+  border: 1px solid #343850;
+  border-radius: 15px;
+}
+
+.administrador-card-conteudo p {
+  margin: 0;
+  color: #b8bac9;
+
+  font-size: 20px !important;
+  line-height: 1.7;
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 1100px) {
+  .administrador-inicio,
+  .administrador-pagina {
+    padding: 25px;
+  }
+
+  .administrador-card-conteudo {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .administrador-sidebar {
+    width: 210px;
+    padding: 16px 12px;
+  }
+
+  .administrador-conteudo {
+    width: calc(100% - 210px);
+    margin-left: 210px;
+  }
+
+  .administrador-sidebar-top {
+    gap: 6px;
+  }
+
+  .administrador-logo-container {
+    flex-basis: 42px;
+    width: 42px;
+    min-width: 42px;
+  }
+
+  .administrador-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .administrador-perfil {
+    gap: 6px;
+  }
+
+  .administrador-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .administrador-menu {
+    gap: 10px;
+  }
+
+  .administrador-menu-item,
+  .administrador-sair {
+    gap: 9px;
+    padding: 8px 6px;
+  }
+
+  .administrador-header {
+    padding: 26px 25px;
+  }
+
+  .administrador-inicio,
+  .administrador-pagina {
+    padding: 25px;
+  }
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+  .administrador-container {
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .administrador-sidebar {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    height: auto;
+
+    min-height: 0;
+    max-height: 45vh;
+
+    padding: 10px 14px;
+    flex-shrink: 0;
+
+    border-right: none;
+    border-bottom: 1px solid #343850;
+  }
+
+  .administrador-sidebar-top {
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .administrador-logo-container {
+    flex-basis: 44px;
+    width: 44px;
+    min-width: 44px;
+  }
+
+  .administrador-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .administrador-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 5px;
+    margin-top: 0;
+  }
+
+  .administrador-menu-item {
+    min-width: 0;
+    min-height: 54px;
+
+    gap: 7px;
+    padding: 6px;
+
+    font-size: 20px !important;
+  }
+
+  .administrador-menu-item .menu-icone,
+  .administrador-sair .menu-icone {
+    width: 22px;
+    height: 22px;
+  }
+
+  .administrador-sidebar-footer {
+    display: block;
+    flex-shrink: 0;
+
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  .administrador-sair {
+    min-height: 54px;
+    padding: 5px;
+  }
+
+  .administrador-conteudo {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    flex: 1 1 auto;
+    margin-left: 0;
+  }
+
+  .administrador-header {
+    min-height: 0;
+    padding: 20px 15px;
+  }
+
+  .administrador-header h1,
+  .administrador-header.pagina-header h1 {
+    font-size: 28px !important;
+  }
+
+  .administrador-inicio,
+  .administrador-pagina {
+    padding: 15px;
+  }
+
+  .administrador-card-inicio {
+    min-height: 250px;
+  }
+
+  .administrador-card-conteudo {
+    padding: 20px;
+  }
+
+  .administrador-nome {
+    font-size: 20px !important;
+  }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .administrador-menu-item,
+  .administrador-sair,
+  .administrador-logo,
+  .administrador-menu-item .menu-icone {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   MODO CLARO — ADMINISTRADOR
+========================================================================== */
+[data-theme="claro"] .administrador-container {
+  background-color: #faf4fc !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .administrador-sidebar {
+  background-color: #ffffff !important;
+  border-right: 1px solid #e0e7ff !important;
+}
+
+[data-theme="claro"] .administrador-profile > span {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .administrador-menu-item {
+  color: #334155 !important;
+}
+
+[data-theme="claro"] .administrador-menu-item:hover {
+  background-color: #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .administrador-menu-item.ativo {
+  background-color: #e0e7ff !important;
+  color: #4338ca !important;
+  font-weight: 600;
+}
+
+[data-theme="claro"] .administrador-sidebar-footer {
+  border-top-color: #e0e7ff !important;
+}
+
+[data-theme="claro"] .administrador-sair {
+  color: #344358 !important;
+}
+
+[data-theme="claro"] .administrador-sair:hover {
+  background-color: #fee2e2 !important;
+  color: #dc2626 !important;
+}
+
+[data-theme="claro"] .administrador-card-inicio,
+[data-theme="claro"] .administrador-card-conteudo {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="claro"] .administrador-card-conteudo h2 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .administrador-card-conteudo p {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .administrador-header h1 {
+  color: #0f172a !important;
+}
+

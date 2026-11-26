@@ -1,0 +1,953 @@
+/* ========================================
+   PÁGINA DE CATEGORIAS
+======================================== */
+
+.categorias-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 32px;
+  box-sizing: border-box;
+
+  color: #f4f4f7;
+
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.categorias-header {
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-bottom: 35px;
+}
+
+
+.categorias-titulo-area {
+  flex: 1;
+}
+
+
+.categorias-titulo-area p {
+  margin: 0;
+
+  color: #b8bac9;
+
+  font-size: 14px;
+  font-weight: 400;
+}
+
+
+/* ========================================
+   BOTÃO NOVA CATEGORIA
+======================================== */
+
+.nova-categoria-button {
+  min-width: 150px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 20px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #7178df;
+
+  color: #ffffff;
+
+  font-family: 'Poppins', Arial, sans-serif;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.nova-categoria-button span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+
+.nova-categoria-button:hover {
+  background: #858be5;
+
+  transform: translateY(-1px);
+}
+
+
+/* ========================================
+   MENSAGEM DE SUCESSO / ERRO
+======================================== */
+
+.categoria-mensagem {
+  position: fixed;
+
+  top: 25px;
+  right: 25px;
+
+  z-index: 1000;
+
+  min-width: 270px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 17px;
+
+  border-radius: 9px;
+
+  background: #1a1d30;
+
+  border: 1px solid #343850;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+  color: #f4f4f7;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  animation: mensagemEntrada 0.25s ease;
+}
+
+
+.categoria-mensagem.sucesso {
+  border-color: #7178df;
+}
+
+
+.categoria-mensagem.erro {
+  border-color: #d6a6e8;
+}
+
+
+.mensagem-icone {
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #7178df;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+.categoria-mensagem.erro .mensagem-icone {
+  background: #d6a6e8;
+}
+
+
+@keyframes mensagemEntrada {
+
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ========================================
+   FORMULÁRIO
+======================================== */
+
+.categoria-form {
+  width: 100%;
+  max-width: 600px;
+
+  /* CENTRALIZA O FORMULÁRIO */
+  margin: 0 auto;
+
+  box-sizing: border-box;
+
+  padding: 28px;
+
+  border-radius: 13px;
+
+  background: #1a1d30;
+
+  border: 1px solid #343850;
+}
+
+
+.categoria-form h3 {
+  margin: 0 0 25px;
+
+  color: #f4f4f7;
+
+  font-size: 20px;
+  font-weight: 600;
+}
+
+
+.categoria-form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+
+.categoria-form-group label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  color: #f4f4f7;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+.categoria-form-group label .campo-opcional {
+  font-size: 11px;
+  font-weight: 400;
+  color: #85889d;
+}
+
+
+.categoria-form-group input,
+.categoria-form-group textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 0 14px;
+
+  border: 1px solid #343850;
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #252a45;
+
+  color: #ffffff;
+
+  font-family: 'Poppins', Arial, sans-serif;
+
+  font-size: 13px;
+
+  transition: border 0.2s ease, border-color 0.2s ease;
+}
+
+
+.categoria-form-group input {
+  height: 44px;
+}
+
+
+.categoria-form-group textarea {
+  min-height: 96px;
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+
+.categoria-form-group input::placeholder,
+.categoria-form-group textarea::placeholder {
+  color: #85889d;
+}
+
+
+.categoria-form-group input:focus,
+.categoria-form-group textarea:focus {
+  border-color: #7178df;
+}
+
+
+.categoria-form-group input:disabled,
+.categoria-form-group textarea:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+.categoria-form-group small {
+  color: #85889d;
+  font-size: 11px;
+  align-self: flex-end;
+  margin-top: -2px;
+}
+
+
+/* ========================================
+   AÇÕES DO FORMULÁRIO
+======================================== */
+
+.categoria-form-acoes {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 25px;
+}
+
+
+.cancelar-categoria-button,
+.salvar-categoria-button {
+  height: 40px;
+
+  padding: 0 18px;
+
+  border-radius: 8px;
+
+  font-family: 'Poppins', Arial, sans-serif;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.cancelar-categoria-button {
+  border: 1px solid #343850;
+
+  background: transparent;
+
+  color: #b8bac9;
+}
+
+
+.cancelar-categoria-button:hover {
+  background: #252a45;
+}
+
+
+.salvar-categoria-button {
+  border: none;
+
+  background: #7178df;
+
+  color: #ffffff;
+}
+
+
+.salvar-categoria-button:hover {
+  background: #858be5;
+}
+
+
+.cancelar-categoria-button:disabled,
+.salvar-categoria-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   LISTA
+======================================== */
+
+.categorias-lista {
+  width: 100%;
+}
+
+
+/* ========================================
+   GRID DE CATEGORIAS
+======================================== */
+
+.categorias-grid {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* ========================================
+   CARD DA CATEGORIA
+======================================== */
+
+.categoria-card {
+  min-height: 125px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  background: #1a1d30;
+
+  border: 1px solid #343850;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.categoria-card:hover {
+  border-color: #7178df;
+
+  transform: translateY(-2px);
+}
+
+
+.categoria-card-conteudo {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+
+.categoria-card-label {
+  color: #85889d;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+
+.categoria-card h3 {
+  margin: 0;
+
+  color: #f4f4f7;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  word-break: break-word;
+}
+
+
+/* ========================================
+   AÇÕES DOS CARDS
+======================================== */
+
+.categoria-acoes {
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 18px;
+}
+
+
+.editar-categoria-button,
+.excluir-categoria-button {
+  height: 32px;
+
+  padding: 0 13px;
+
+  border-radius: 7px;
+
+  font-family: 'Poppins', Arial, sans-serif;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+.editar-categoria-button {
+  border: 1px solid #343850;
+
+  background: #252a45;
+
+  color: #9ca2ef;
+}
+
+
+.editar-categoria-button:hover {
+  border-color: #7178df;
+
+  color: #ffffff;
+}
+
+
+.excluir-categoria-button {
+  border: 1px solid #343850;
+
+  background: transparent;
+
+  color: #d6a6e8;
+}
+
+
+.excluir-categoria-button:hover {
+  background: #252a45;
+
+  border-color: #d6a6e8;
+}
+
+
+/* ========================================
+   ESTADO VAZIO
+======================================== */
+
+.categorias-vazia {
+  width: 100%;
+  min-height: 250px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 30px;
+
+  text-align: center;
+}
+
+
+.categorias-vazia h3 {
+  margin: 0 0 7px;
+
+  color: #f4f4f7;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+.categorias-vazia p {
+  margin: 0;
+
+  color: #85889d;
+
+  font-size: 12px;
+}
+
+
+/* ========================================
+   MODAL DE CONFIRMAÇÃO
+======================================== */
+
+.confirmacao-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  background: rgba(16, 18, 31, 0.78);
+}
+
+
+.confirmacao-modal {
+  width: 100%;
+  max-width: 410px;
+
+  box-sizing: border-box;
+
+  padding: 30px;
+
+  border-radius: 14px;
+
+  background: #1a1d30;
+
+  border: 1px solid #343850;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+  text-align: center;
+
+  animation: modalEntrada 0.2s ease;
+}
+
+
+@keyframes modalEntrada {
+
+  from {
+    opacity: 0;
+
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+}
+
+
+.confirmacao-icone {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 17px;
+
+  border-radius: 50%;
+
+  background: #252a45;
+
+  border: 1px solid #7178df;
+
+  color: #9ca2ef;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+.confirmacao-modal h3 {
+  margin: 0 0 10px;
+
+  color: #f4f4f7;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+.confirmacao-modal p {
+  margin: 0;
+
+  color: #b8bac9;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+.confirmacao-modal strong {
+  color: #f4f4f7;
+}
+
+
+/* ========================================
+   AÇÕES DO MODAL
+======================================== */
+
+.confirmacao-acoes {
+  display: flex;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 25px;
+}
+
+
+.confirmacao-cancelar,
+.confirmacao-confirmar,
+.confirmacao-excluir {
+  min-width: 100px;
+  height: 38px;
+
+  padding: 0 16px;
+
+  border-radius: 8px;
+
+  font-family: 'Poppins', Arial, sans-serif;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.confirmacao-cancelar {
+  border: 1px solid #343850;
+
+  background: transparent;
+
+  color: #b8bac9;
+}
+
+
+.confirmacao-cancelar:hover {
+  background: #252a45;
+}
+
+
+.confirmacao-confirmar {
+  border: none;
+
+  background: #7178df;
+
+  color: #ffffff;
+}
+
+
+.confirmacao-confirmar:hover {
+  background: #858be5;
+}
+
+
+.confirmacao-excluir {
+  border: none;
+
+  background: #d6a6e8;
+
+  color: #10121f;
+}
+
+
+.confirmacao-excluir:hover {
+  opacity: 0.88;
+}
+
+
+.confirmacao-cancelar:disabled,
+.confirmacao-confirmar:disabled,
+.confirmacao-excluir:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 900px) {
+
+  .categorias-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .categorias-header {
+    flex-direction: column;
+  }
+
+
+  .nova-categoria-button {
+    width: 100%;
+  }
+
+
+  .categorias-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .categoria-form {
+    padding: 22px;
+  }
+
+
+  .categoria-form-acoes {
+    flex-direction: column-reverse;
+  }
+
+
+  .cancelar-categoria-button,
+  .salvar-categoria-button {
+    width: 100%;
+  }
+
+
+  .categoria-mensagem {
+    top: 15px;
+    right: 15px;
+    left: 15px;
+
+    min-width: 0;
+  }
+
+}
+
+/* ==========================================================================
+   MODO CLARO — CATEGORIAS
+========================================================================== */
+[data-theme="claro"] .categorias-page {
+  background-color: #faf4fc !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .categorias-titulo-area h2 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .categorias-titulo-area p {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .categoria-card,
+[data-theme="claro"] .card-categoria,
+[data-theme="claro"] .categoria-form,
+[data-theme="claro"] .categorias-formulario-card,
+[data-theme="claro"] .categoria-item,
+[data-theme="claro"] .confirmacao-modal-conteudo {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="claro"] .categoria-card:hover,
+[data-theme="claro"] .categoria-item:hover,
+[data-theme="claro"] .card-categoria:hover {
+  border-color: #c7d2fe !important;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12) !important;
+}
+
+[data-theme="claro"] .categoria-card-label {
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .categoria-card-descricao {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .categoria-acoes button,
+[data-theme="claro"] .editar-categoria-button,
+[data-theme="claro"] .cancelar-categoria-button {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #334155 !important;
+}
+
+[data-theme="claro"] .categoria-acoes button:hover,
+[data-theme="claro"] .editar-categoria-button:hover,
+[data-theme="claro"] .cancelar-categoria-button:hover,
+[data-theme="claro"] .excluir-categoria-button:hover {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .nova-categoria-button {
+  background-color: #4338ca !important;
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .nova-categoria-button span {
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .nova-categoria-button:hover:not(:disabled) {
+  background-color: #3730a3 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .categoria-nome {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .categoria-campo input,
+[data-theme="claro"] .categoria-campo textarea {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .categoria-campo label {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .categoria-form h3,
+[data-theme="claro"] .categoria-card h3 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .categoria-form-group label {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .categoria-form-group label .campo-opcional {
+  color: #64748b !important;
+}
+
+[data-theme="claro"] .categoria-form-group input,
+[data-theme="claro"] .categoria-form-group textarea {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .categoria-form-group input::placeholder,
+[data-theme="claro"] .categoria-form-group textarea::placeholder {
+  color: #64748b !important;
+}
+
+[data-theme="claro"] .categoria-form-group input:focus,
+[data-theme="claro"] .categoria-form-group textarea:focus {
+  border-color: #6366f1 !important;
+  background-color: #ffffff !important;
+}
+
+[data-theme="claro"] .categoria-form-group small {
+  color: #64748b !important;
+}
+
+

@@ -1,0 +1,870 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================
+   BASE
+========================= */
+
+.opcoes-registro-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 32px;
+  font-family: 'Poppins', sans-serif;
+  color: #f4f4f7;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.opcoes-registro-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.opcoes-registro-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.opcoes-registro-header p {
+  margin: 0;
+  color: #b8bac9;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================
+   BOTÃO NOVA OPÇÃO
+========================= */
+
+.nova-opcao-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border: none;
+  border-radius: 10px;
+
+  padding: 12px 18px;
+
+  background: #7178df;
+  color: #ffffff;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nova-opcao-button span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.nova-opcao-button:hover {
+  background: #9ca2ef;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   MENSAGEM
+========================= */
+
+.opcao-mensagem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 22px;
+  padding: 12px 16px;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+}
+
+.opcao-mensagem.sucesso {
+  background: rgba(110, 190, 145, 0.12);
+  border: 1px solid rgba(110, 190, 145, 0.3);
+  color: #b9e5cb;
+}
+
+.opcao-mensagem.erro {
+  background: rgba(210, 110, 125, 0.12);
+  border: 1px solid rgba(210, 110, 125, 0.3);
+  color: #efb7c0;
+}
+
+.mensagem-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 22px;
+  height: 22px;
+
+  border-radius: 50%;
+
+  font-weight: 600;
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+.opcao-form {
+  width: 100%;
+  max-width: 760px;
+
+  padding: 26px;
+
+  background: #1a1d30;
+
+  border: 1px solid #343850;
+  border-radius: 14px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.opcao-form h3 {
+  margin: 0 0 24px;
+
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.opcao-form-group {
+  margin-bottom: 20px;
+}
+
+.opcao-form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 8px;
+
+  color: #f4f4f7;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.opcao-form-group input,
+.opcao-form-group select {
+  width: 100%;
+  height: 46px;
+
+  padding: 0 14px;
+
+  border: 1px solid #343850;
+  border-radius: 9px;
+
+  background: #252a45;
+  color: #f4f4f7;
+
+  outline: none;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.opcao-form-group input::placeholder {
+  color: #85889d;
+}
+
+.opcao-form-group input:focus,
+.opcao-form-group select:focus {
+  border-color: #7178df;
+  box-shadow: 0 0 0 3px rgba(113, 120, 223, 0.12);
+}
+
+.opcao-form-group small {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #85889d;
+  font-size: 11px;
+}
+
+/* =========================
+   TIPO
+========================= */
+
+.tipo-opcao {
+  display: flex;
+  gap: 10px;
+}
+
+.tipo-opcao button {
+  flex: 1;
+
+  height: 44px;
+
+  border: 1px solid #343850;
+  border-radius: 9px;
+
+  background: #252a45;
+  color: #b8bac9;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.tipo-opcao button:hover {
+  border-color: #7178df;
+  color: #f4f4f7;
+}
+
+.tipo-opcao button.tipo-opcao-ativo {
+  background: rgba(113, 120, 223, 0.16);
+  border-color: #7178df;
+  color: #dfe1ff;
+}
+
+/* =========================
+   AÇÕES FORMULÁRIO
+========================= */
+
+.opcao-form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: 26px;
+}
+
+.cancelar-opcao-button,
+.salvar-opcao-button {
+  min-height: 42px;
+
+  padding: 0 18px;
+
+  border-radius: 9px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.cancelar-opcao-button {
+  border: 1px solid #343850;
+  background: transparent;
+  color: #b8bac9;
+}
+
+.cancelar-opcao-button:hover {
+  background: #252a45;
+  color: #f4f4f7;
+}
+
+.salvar-opcao-button {
+  border: none;
+  background: #7178df;
+  color: #ffffff;
+}
+
+.salvar-opcao-button:hover {
+  background: #9ca2ef;
+}
+
+.cancelar-opcao-button:disabled,
+.salvar-opcao-button:disabled,
+.tipo-opcao button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   LISTA
+========================= */
+
+.opcoes-registro-lista {
+  width: 100%;
+}
+
+.opcoes-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(300px, 1fr));
+
+  gap: 18px;
+}
+
+.opcoes-vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 240px;
+
+  padding: 30px;
+
+  border: 1px dashed #343850;
+  border-radius: 14px;
+
+  background: rgba(26, 29, 48, 0.55);
+
+  text-align: center;
+}
+
+.opcoes-vazia h3 {
+  margin: 0 0 8px;
+
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.opcoes-vazia p {
+  margin: 0;
+
+  color: #85889d;
+
+  font-size: 13px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.opcao-card {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 210px;
+
+  padding: 20px;
+
+  border: 1px solid #343850;
+  border-radius: 14px;
+
+  background: #1a1d30;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.opcao-card:hover {
+  border-color: #4a4f70;
+  transform: translateY(-2px);
+}
+
+.opcao-card.opcao-inativa {
+  opacity: 0.62;
+}
+
+.opcao-card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 16px;
+}
+
+.opcao-tipo,
+.opcao-status {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 27px;
+
+  padding: 0 9px;
+
+  border-radius: 7px;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.opcao-tipo.dificuldade {
+  background: rgba(156, 162, 239, 0.13);
+  color: #b9bdf5;
+}
+
+.opcao-tipo.melhoria {
+  background: rgba(214, 166, 232, 0.13);
+  color: #dfbce9;
+}
+
+.opcao-status.ativo {
+  background: rgba(110, 190, 145, 0.1);
+  color: #a9dbbd;
+}
+
+.opcao-status.inativo {
+  background: rgba(184, 186, 201, 0.1);
+  color: #999caf;
+}
+
+.opcao-card h3 {
+  margin: 0 0 14px;
+
+  color: #f4f4f7;
+
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.opcao-categoria {
+  margin: 0;
+
+  color: #85889d;
+
+  font-size: 12px;
+}
+
+.opcao-categoria strong {
+  margin-left: 4px;
+
+  color: #b8bac9;
+
+  font-weight: 500;
+}
+
+/* =========================
+   AÇÕES CARD
+========================= */
+
+.opcao-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.opcao-acoes button {
+  flex: 1;
+
+  min-height: 36px;
+
+  padding: 0 10px;
+
+  border-radius: 8px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.editar-opcao-button {
+  border: 1px solid #343850;
+  background: #252a45;
+  color: #b8bac9;
+}
+
+.editar-opcao-button:hover {
+  border-color: #7178df;
+  color: #f4f4f7;
+}
+
+.status-opcao-button {
+  border: 1px solid rgba(156, 162, 239, 0.3);
+  background: rgba(113, 120, 223, 0.08);
+  color: #b9bdf5;
+}
+
+.status-opcao-button:hover {
+  background: rgba(113, 120, 223, 0.16);
+}
+
+.excluir-opcao-button {
+  border: 1px solid rgba(210, 110, 125, 0.25);
+  background: rgba(210, 110, 125, 0.07);
+  color: #dca8b1;
+}
+
+.excluir-opcao-button:hover {
+  background: rgba(210, 110, 125, 0.14);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.confirmacao-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(8, 9, 17, 0.72);
+
+  backdrop-filter: blur(5px);
+}
+
+.confirmacao-modal {
+  width: 100%;
+  max-width: 420px;
+
+  padding: 28px;
+
+  border: 1px solid #343850;
+  border-radius: 15px;
+
+  background: #1a1d30;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.38);
+
+  text-align: center;
+}
+
+.confirmacao-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  margin: 0 auto 16px;
+
+  border-radius: 50%;
+
+  background: rgba(113, 120, 223, 0.14);
+
+  color: #9ca2ef;
+
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.confirmacao-modal h3 {
+  margin: 0 0 10px;
+
+  color: #f4f4f7;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.confirmacao-modal p {
+  margin: 0;
+
+  color: #b8bac9;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.confirmacao-modal strong {
+  color: #f4f4f7;
+  font-weight: 500;
+}
+
+.confirmacao-acoes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 24px;
+}
+
+.confirmacao-acoes button {
+  min-width: 110px;
+  min-height: 40px;
+
+  padding: 0 16px;
+
+  border-radius: 8px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.confirmacao-cancelar {
+  border: 1px solid #343850;
+  background: transparent;
+  color: #b8bac9;
+}
+
+.confirmacao-cancelar:hover {
+  background: #252a45;
+  color: #f4f4f7;
+}
+
+.confirmacao-confirmar {
+  border: none;
+  background: #7178df;
+  color: #ffffff;
+}
+
+.confirmacao-confirmar:hover {
+  background: #9ca2ef;
+}
+
+.confirmacao-excluir {
+  border: none;
+  background: #9a5361;
+  color: #ffffff;
+}
+
+.confirmacao-excluir:hover {
+  background: #ad6170;
+}
+
+.confirmacao-acoes button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width: 760px) {
+
+  .opcoes-registro-page {
+    padding: 20px;
+  }
+
+  .opcoes-registro-header {
+    flex-direction: column;
+  }
+
+  .nova-opcao-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .opcoes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .opcao-form {
+    padding: 20px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .opcao-form-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .cancelar-opcao-button,
+  .salvar-opcao-button {
+    width: 100%;
+  }
+
+  .tipo-opcao {
+    flex-direction: column;
+  }
+
+  .opcao-acoes {
+    flex-direction: column;
+  }
+
+  .opcao-acoes button {
+    width: 100%;
+  }
+
+  .confirmacao-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .confirmacao-acoes button {
+    width: 100%;
+  }
+
+}
+
+/* ==========================================================================
+   MODO CLARO — OPÇÕES DE REGISTRO
+========================================================================== */
+[data-theme="claro"] .opcoes-page {
+  background-color: #faf4fc !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcoes-titulo-area h2 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcoes-titulo-area p {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .opcao-card,
+[data-theme="claro"] .card-opcao,
+[data-theme="claro"] .opcao-form,
+[data-theme="claro"] .opcoes-formulario-card,
+[data-theme="claro"] .opcao-item {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="claro"] .opcao-card:hover,
+[data-theme="claro"] .opcao-item:hover,
+[data-theme="claro"] .card-opcao:hover {
+  border-color: #c7d2fe !important;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12) !important;
+}
+
+[data-theme="claro"] .opcao-card h3 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcao-categoria {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .opcao-categoria strong {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcao-tipo.dificuldade {
+  background-color: #fef2f2 !important;
+  border: 1px solid #fca5a5 !important;
+  color: #991b1b !important;
+}
+
+[data-theme="claro"] .opcao-tipo.melhoria {
+  background-color: #ecfdf5 !important;
+  border: 1px solid #86efac !important;
+  color: #065f46 !important;
+}
+
+[data-theme="claro"] .opcao-status.ativo {
+  background-color: #ecfdf5 !important;
+  border: 1px solid #86efac !important;
+  color: #065f46 !important;
+}
+
+[data-theme="claro"] .opcao-status.inativo {
+  background-color: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #64748b !important;
+}
+
+[data-theme="claro"] .opcao-acoes button,
+[data-theme="claro"] .editar-opcao-button,
+[data-theme="claro"] .status-opcao-button,
+[data-theme="claro"] .cancelar-opcao-button {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #334155 !important;
+}
+
+[data-theme="claro"] .opcao-acoes button:hover,
+[data-theme="claro"] .editar-opcao-button:hover,
+[data-theme="claro"] .status-opcao-button:hover,
+[data-theme="claro"] .cancelar-opcao-button:hover,
+[data-theme="claro"] .excluir-opcao-button:hover {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .nova-opcao-button {
+  background-color: #4338ca !important;
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .nova-opcao-button span {
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .nova-opcao-button:hover:not(:disabled) {
+  background-color: #3730a3 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .opcao-nome {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcao-campo input,
+[data-theme="claro"] .opcao-campo select,
+[data-theme="claro"] .opcao-campo textarea {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcao-campo label {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcao-form h3 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcao-form-group label {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcao-form-group input,
+[data-theme="claro"] .opcao-form-group select {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .opcao-form-group small {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .tipo-opcao button {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .tipo-opcao button:hover {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .tipo-opcao button.tipo-opcao-ativo {
+  background-color: #e0e7ff !important;
+  border-color: #6366f1 !important;
+  color: #4338ca !important;
+  font-weight: 600;
+}
+
+

@@ -1,0 +1,1371 @@
+
+/* ==========================================================================
+   SITEA — CSS GLOBAL
+   Design system: cores, tipografia, formas e estilos base.
+   Tamanho mínimo de fonte textual: 15px.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* Estilos compartilhados das telas de login e cadastro */
+@import "./auth.css";
+
+/* ==========================================================================
+   VARIÁVEIS GLOBAIS
+========================================================================== */
+
+:root {
+  /* ---------- Cores ---------- */
+
+  --color-bg: #10121f;
+  --color-surface: #1a1d30;
+  --color-field: #252a45;
+  --color-field-focus: #2b3050;
+  --color-border: #343850;
+
+  --color-primary: #7178df;
+  --color-primary-strong: #5f66d1;
+  --color-primary-light: #9ca2ef;
+  --color-lilac: #d6a6e8;
+
+  --color-text: #f4f4f7;
+  --color-text-muted: #b8bac9;
+  --color-placeholder: #85889d;
+
+  /* ---------- Cores translúcidas ---------- */
+
+  --primary-a10: rgba(113, 120, 223, 0.1);
+  --primary-a15: rgba(113, 120, 223, 0.15);
+  --primary-a30: rgba(113, 120, 223, 0.3);
+
+  --lilac-a10: rgba(214, 166, 232, 0.1);
+  --lilac-a30: rgba(214, 166, 232, 0.3);
+
+  /* ---------- Família tipográfica ---------- */
+
+  --font-sans:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  /* ---------- Escala tipográfica ---------- */
+
+  /* Textos auxiliares e legendas */
+  --text-xs: 0.9375rem; /* 15px */
+  --text-sm: 1rem; /* 16px */
+
+  /* Textos comuns, formulários e botões */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+
+  /* Subtítulos e títulos */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 2rem; /* 32px */
+
+  /* Hierarquia de títulos */
+  --heading-page: 2rem; /* 32px */
+  --heading-section: 1.5rem; /* 24px */
+  --heading-subsection: 1.25rem; /* 20px */
+
+  /* ---------- Formas ---------- */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* ---------- Sombras ---------- */
+
+  --shadow-card: 0 15px 40px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 25px rgba(113, 120, 223, 0.15);
+  --shadow-button: 0 6px 18px rgba(113, 120, 223, 0.3);
+  --ring-focus: 0 0 0 3px rgba(113, 120, 223, 0.25);
+
+  /* ---------- Movimento ---------- */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --duration-fast: 0.18s;
+  --duration-base: 0.3s;
+  --duration-slow: 0.7s;
+}
+
+/* ==========================================================================
+   CONFIGURAÇÃO BASE
+========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  font-size: 16px;
+}
+
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ==========================================================================
+   HIERARQUIA DE TÍTULOS
+========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: var(--heading-page);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: var(--heading-section);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+h3 {
+  font-size: var(--heading-subsection);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+h4 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+h5 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+h6 {
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   TEXTOS
+========================================================================== */
+
+p,
+li {
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+small {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+label {
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+/* Mantém os textos auxiliares legíveis */
+.text-xs {
+  font-size: var(--text-xs);
+}
+
+.text-sm {
+  font-size: var(--text-sm);
+}
+
+.text-base {
+  font-size: var(--text-base);
+}
+
+.text-lg {
+  font-size: var(--text-lg);
+}
+
+.text-xl {
+  font-size: var(--text-xl);
+}
+
+.text-2xl {
+  font-size: var(--text-2xl);
+}
+
+.text-3xl {
+  font-size: var(--text-3xl);
+}
+
+/* ==========================================================================
+   BOTÕES E FORMULÁRIOS
+========================================================================== */
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+input,
+select,
+textarea {
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+/* Placeholders com tamanho legível */
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+  font-size: var(--text-sm);
+}
+
+/* Evita que botões desabilitados fiquem ilegíveis */
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   SELEÇÃO DE TEXTO
+========================================================================== */
+
+::selection {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   ACESSIBILIDADE — FOCO PELO TECLADO
+========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   BARRAS DE ROLAGEM
+========================================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-bg);
+}
+
+*::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* ==========================================================================
+   ANIMAÇÕES REUTILIZÁVEIS
+========================================================================== */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Skeletons de carregamento */
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  border-radius: var(--radius-sm);
+
+  background: linear-gradient(
+    90deg,
+    var(--color-field) 25%,
+    var(--color-field-focus) 50%,
+    var(--color-field) 75%
+  );
+
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+========================================================================== */
+
+/* Telas menores: preserva a hierarquia sem reduzir textos abaixo de 15px */
+
+@media (max-width: 600px) {
+  :root {
+    --heading-page: 1.75rem; /* 28px */
+    --heading-section: 1.375rem; /* 22px */
+    --heading-subsection: 1.1875rem; /* 19px */
+  }
+
+  body {
+    line-height: 1.6;
+  }
+}
+
+/* ==========================================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   TEMA CLARO (LIGHT MODE)
+========================================================================== */
+
+[data-theme="claro"] {
+  --color-bg: #faf4fc;
+  --color-surface: #ffffff;
+  --color-surface-hover: #e0e7ff;
+  --color-field: #ffffff;
+  --color-field-focus: #f8fafc;
+  --color-border: #e0e7ff;
+
+  --color-primary: #4f46e5;
+  --color-primary-strong: #4338ca;
+  --color-primary-light: #4338ca;
+  --color-lilac: #7c3aed;
+
+  --color-text: #0f172a;
+  --color-text-muted: #1c304c;
+  --color-placeholder: #94a3b8;
+
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.12);
+  --shadow-button: 0 4px 14px rgba(79, 70, 229, 0.2);
+  --ring-focus: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+[data-theme="claro"] body {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text) !important;
+}
+
+/* ==========================================================================
+   MODO CLARO — ESTRUTURA GERAL (PROFESSOR E ADMINISTRADOR)
+========================================================================== */
+
+[data-theme="claro"] .professor-page,
+[data-theme="claro"] .administrador-container,
+[data-theme="claro"] .professor-main,
+[data-theme="claro"] .administrador-conteudo,
+[data-theme="claro"] .administrador-conteudo-area,
+[data-theme="claro"] .professor-content-area,
+[data-theme="claro"] .alunos-page,
+[data-theme="claro"] .registros-page,
+[data-theme="claro"] .material-page,
+[data-theme="claro"] .historico-page,
+[data-theme="claro"] .perfil-page,
+[data-theme="claro"] .professores-page,
+[data-theme="claro"] .categorias-page,
+[data-theme="claro"] .opcoes-page,
+[data-theme="claro"] .materiais-page,
+[data-theme="claro"] .administrador-inicio,
+[data-theme="claro"] .administrador-pagina,
+[data-theme="claro"] .login-page,
+[data-theme="claro"] .cadastro-page,
+[data-theme="claro"] .apresentacao-page {
+  background-color: #faf4fc !important;
+  color: #0f172a !important;
+}
+
+/* SIDEBARS */
+[data-theme="claro"] .professor-sidebar,
+[data-theme="claro"] .administrador-sidebar {
+  background-color: #ffffff !important;
+  border-right: 1px solid #e0e7ff !important;
+}
+
+[data-theme="claro"] .professor-profile > span,
+[data-theme="claro"] .administrador-profile > span {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .menu-item,
+[data-theme="claro"] .administrador-menu-item {
+  color: #334155 !important;
+}
+
+[data-theme="claro"] .menu-item:hover,
+[data-theme="claro"] .administrador-menu-item:hover {
+  background-color: #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .menu-item.active,
+[data-theme="claro"] .administrador-menu-item.ativo,
+[data-theme="claro"] .administrador-menu-item.active {
+  background-color: #e0e7ff !important;
+  color: #4338ca !important;
+  font-weight: 600;
+}
+
+[data-theme="claro"] .professor-sidebar-footer,
+[data-theme="claro"] .administrador-sidebar-footer {
+  border-top-color: #e0e7ff !important;
+}
+
+[data-theme="claro"] .logout-button,
+[data-theme="claro"] .administrador-sair {
+  color: #344358 !important;
+}
+
+[data-theme="claro"] .logout-button:hover,
+[data-theme="claro"] .administrador-sair:hover {
+  background-color: #fee2e2 !important;
+  color: #dc2626 !important;
+}
+
+/* CABEÇALHOS */
+[data-theme="claro"] .professor-header,
+[data-theme="claro"] .administrador-header,
+[data-theme="claro"] .categorias-header,
+[data-theme="claro"] .professores-header,
+[data-theme="claro"] .alunos-header,
+[data-theme="claro"] .historico-header,
+[data-theme="claro"] .material-header {
+  border-bottom-color: #e0e7ff !important;
+}
+
+[data-theme="claro"] h1,
+[data-theme="claro"] h2,
+[data-theme="claro"] h3,
+[data-theme="claro"] h4,
+[data-theme="claro"] .professor-page-title,
+[data-theme="claro"] .administrador-header h1,
+[data-theme="claro"] .categorias-titulo-area h2,
+[data-theme="claro"] .professores-titulo-area h2,
+[data-theme="claro"] .material-titulo-area h1,
+[data-theme="claro"] .inicio-titulo,
+[data-theme="claro"] .inicio-titulo-externo,
+[data-theme="claro"] .registros-titulo h1,
+[data-theme="claro"] .registro-formulario-header h1,
+[data-theme="claro"] .registro-detalhes-header h1 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] p,
+[data-theme="claro"] span:not(.material-categoria-tag):not(.material-tag):not(.tag-opcao):not(.aluno-badge-laudo):not(.registro-secao-numero):not(.material-aba-contador):not(.badge-sucesso):not(.badge-erro):not(.badge-acerto):not(.badge-gabarito):not(.revisao-badge),
+[data-theme="claro"] .categorias-titulo-area p,
+[data-theme="claro"] .professores-titulo-area p,
+[data-theme="claro"] .subtitulo,
+[data-theme="claro"] .inicio-descricao,
+[data-theme="claro"] .registros-titulo p,
+[data-theme="claro"] .material-titulo-area p,
+[data-theme="claro"] .material-secao-cabecalho p,
+[data-theme="claro"] .registro-secao-titulo p,
+[data-theme="claro"] .aluno-topo p {
+  color: #1c304c !important;
+}
+
+/* CARDS, CONTAINERS E PAINÉIS */
+[data-theme="claro"] .professor-content,
+[data-theme="claro"] .aluno-card,
+[data-theme="claro"] .registro-card,
+[data-theme="claro"] .material-card,
+[data-theme="claro"] .card-material-relacionado,
+[data-theme="claro"] .historico-atividade,
+[data-theme="claro"] .perfil-card,
+[data-theme="claro"] .professor-card,
+[data-theme="claro"] .professor-admin-card,
+[data-theme="claro"] .categoria-card,
+[data-theme="claro"] .card-categoria,
+[data-theme="claro"] .opcao-card,
+[data-theme="claro"] .card-opcao,
+[data-theme="claro"] .material-item,
+[data-theme="claro"] .aluno-detalhes,
+[data-theme="claro"] .registro-detalhes,
+[data-theme="claro"] .aluno-formulario-container,
+[data-theme="claro"] .aluno-formulario-card,
+[data-theme="claro"] .registro-formulario,
+[data-theme="claro"] .registro-formulario-container,
+[data-theme="claro"] .registro-formulario-bloco,
+[data-theme="claro"] .registro-secao,
+[data-theme="claro"] .detalhe-bloco,
+[data-theme="claro"] .detalhe-bloco-materiais,
+[data-theme="claro"] .material-modal,
+[data-theme="claro"] .material-modal-visualizador,
+[data-theme="claro"] .material-modal-conteudo,
+[data-theme="claro"] .modal-material-conteudo,
+[data-theme="claro"] .material-filtros,
+[data-theme="claro"] .material-abas,
+[data-theme="claro"] .material-pontuacao,
+[data-theme="claro"] .inicio-card,
+[data-theme="claro"] .inicio-coluna,
+[data-theme="claro"] .estatistica-card,
+[data-theme="claro"] .materiais-estatistica-card,
+[data-theme="claro"] .material-editor,
+[data-theme="claro"] .questoes-editor-container,
+[data-theme="claro"] .questao-editor-item,
+[data-theme="claro"] .alternativa-editor-item,
+[data-theme="claro"] .categorias-formulario-card,
+[data-theme="claro"] .opcoes-formulario-card,
+[data-theme="claro"] .administrador-card-inicio,
+[data-theme="claro"] .administrador-card-conteudo,
+[data-theme="claro"] .material-questao,
+[data-theme="claro"] .material-questao-revisao,
+[data-theme="claro"] .material-confirmacao-dialogo,
+[data-theme="claro"] .material-docx-visualizador,
+[data-theme="claro"] .professores-vazia,
+[data-theme="claro"] .categorias-vazia,
+[data-theme="claro"] .opcoes-vazia,
+[data-theme="claro"] .material-vazio,
+[data-theme="claro"] .historico-vazio,
+[data-theme="claro"] .material-aluno-ocasiao-badge,
+[data-theme="claro"] .login-container,
+[data-theme="claro"] .cadastro-container {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="claro"] .material-secao-recomendados {
+  background-color: #faf4fc !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .aluno-registro-item,
+[data-theme="claro"] .registro-detalhe-secao,
+[data-theme="claro"] .aluno-detalhes-secao,
+[data-theme="claro"] .detalhe-bloco {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+}
+
+/* NÚMEROS E CHIPS DE ETAPAS */
+[data-theme="claro"] .registro-secao-numero {
+  background-color: #e0e7ff !important;
+  border: 1px solid #c7d2fe !important;
+  color: #4338ca !important;
+}
+
+/* ALTERNATIVAS E RESPOSTAS */
+[data-theme="claro"] .material-alternativa {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .material-alternativa:hover {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .material-alternativa.selecionada {
+  background-color: #e0e7ff !important;
+  border-color: #6366f1 !important;
+  color: #4338ca !important;
+  font-weight: 600;
+}
+
+[data-theme="claro"] .tag-cat-aluno,
+[data-theme="claro"] .registro-categoria-tag {
+  background-color: #e0e7ff !important;
+  border: 1px solid #c7d2fe !important;
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .material-tags .material-tag,
+[data-theme="claro"] .material-tag,
+[data-theme="claro"] .material-categoria-tag {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .revisao-badge.badge-acerto,
+[data-theme="claro"] .revisao-badge.badge-gabarito {
+  background-color: #16a34a !important;
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .revisao-badge.badge-erro {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+
+[data-theme="claro"] .tag-opcao,
+[data-theme="claro"] .aluno-badge-laudo {
+  background-color: #faf5ff !important;
+  border: 1px solid #e9d5ff !important;
+  color: #7e22ce !important;
+}
+
+/* TABELAS */
+[data-theme="claro"] table,
+[data-theme="claro"] .categorias-tabela,
+[data-theme="claro"] .tabela-container,
+[data-theme="claro"] .opcoes-tabela {
+  background-color: #ffffff !important;
+  border-color: #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] th,
+[data-theme="claro"] thead,
+[data-theme="claro"] .tabela-cabecalho,
+[data-theme="claro"] tr.tabela-cabecalho {
+  background-color: #faf4fc !important;
+  color: #0f172a !important;
+  border-bottom: 2px solid #e0e7ff !important;
+}
+
+[data-theme="claro"] td,
+[data-theme="claro"] tbody tr {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  border-bottom: 1px solid #e0e7ff !important;
+}
+
+[data-theme="claro"] tbody tr:hover {
+  background-color: #faf4fc !important;
+}
+
+/* ITENS DO INÍCIO (COLUNAS) */
+[data-theme="claro"] .inicio-coluna-cabecalho {
+  border-bottom-color: #e0e7ff !important;
+}
+
+[data-theme="claro"] .inicio-item {
+  border-bottom-color: #f1f5f9 !important;
+}
+
+[data-theme="claro"] .inicio-item-titulo {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .inicio-item-detalhe,
+[data-theme="claro"] .inicio-estado {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .inicio-link,
+[data-theme="claro"] .aluno-card-acoes,
+[data-theme="claro"] .aluno-detalhes-acoes {
+  border-top-color: #e0e7ff !important;
+  border-top: 1px solid #e0e7ff !important;
+}
+
+[data-theme="claro"] .inicio-link {
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .inicio-link:hover {
+  background-color: transparent !important;
+  color: #312e81 !important;
+}
+
+[data-theme="claro"] .inicio-icone-favoritos {
+  background-color: #f3e8ff !important;
+  color: #7c3aed !important;
+}
+
+[data-theme="claro"] .inicio-icone-alunos {
+  background-color: #e0e7ff !important;
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .inicio-icone-registros {
+  background-color: #ede9fe !important;
+  color: #5b21b6 !important;
+}
+
+/* CAMPOS DE FORMULÁRIO E BUSCA */
+[data-theme="claro"] input,
+[data-theme="claro"] select,
+[data-theme="claro"] textarea {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] input:focus,
+[data-theme="claro"] select:focus,
+[data-theme="claro"] textarea:focus {
+  border-color: #6366f1 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+[data-theme="claro"] input::placeholder,
+[data-theme="claro"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+[data-theme="claro"] label {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .campo-busca-registros,
+[data-theme="claro"] .pesquisa-conteiner,
+[data-theme="claro"] .material-campo-pesquisa,
+[data-theme="claro"] .material-busca input,
+[data-theme="claro"] .material-filtro-categoria select,
+[data-theme="claro"] .material-filtro-aluno-rec select {
+  background-color: #ffffff !important;
+  border-color: #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .aluno-card-inicial,
+[data-theme="claro"] .registro-aluno-inicial,
+[data-theme="claro"] .professor-inicial,
+[data-theme="claro"] .aluno-detalhe-inicial {
+  background: linear-gradient(135deg, #e0e7ff, #ede9fe) !important;
+  color: #4338ca !important;
+}
+
+/* MODAL FUNDO */
+[data-theme="claro"] .modal-fundo,
+[data-theme="claro"] .material-confirmacao-fundo,
+[data-theme="claro"] .confirmacao-modal-fundo {
+  background: rgba(15, 23, 42, 0.5) !important;
+  backdrop-filter: blur(4px);
+}
+
+[data-theme="claro"] .modal-conteudo,
+[data-theme="claro"] .confirmacao-modal-conteudo,
+[data-theme="claro"] .modal-formulario {
+  background-color: #ffffff !important;
+  border-color: #e0e7ff !important;
+  color: #0f172a !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* HISTÓRICO */
+[data-theme="claro"] .historico-data-titulo {
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .historico-data-linha {
+  background: #e0e7ff !important;
+}
+
+[data-theme="claro"] .historico-atividade {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="claro"] .historico-atividade:hover {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  transform: translateX(2px);
+}
+
+[data-theme="claro"] .historico-atividade-conteudo p {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .historico-horario {
+  color: #1d2c3f !important;
+}
+
+/* VISUALIZADOR DE MATERIAL */
+[data-theme="claro"] .material-conteudo-formatado {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .material-pdf-container {
+  border-color: #e0e7ff !important;
+  background-color: #ffffff !important;
+}
+
+[data-theme="claro"] .material-pdf-toolbar {
+  background-color: #faf4fc !important;
+  border-bottom-color: #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .material-pdf-titulo {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .material-aba {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: #223145 !important;
+}
+
+[data-theme="claro"] .material-aba:hover {
+  background-color: #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .material-aba.ativa {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #4338ca !important;
+  font-weight: 600;
+}
+
+[data-theme="claro"] .material-aba-contador {
+  background-color: #ffffff !important;
+  border: 1px solid #c7d2fe !important;
+  color: #4338ca !important;
+}
+
+/* BOTÕES DE AÇÃO E VOLTAR */
+[data-theme="claro"] .botao-voltar {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .botao-voltar:hover {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .aluno-card-acoes button,
+[data-theme="claro"] .registro-card-acoes button,
+[data-theme="claro"] .cancelar-categoria-button,
+[data-theme="claro"] .cancelar-opcao-button,
+[data-theme="claro"] .botao-cancelar {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #334155 !important;
+}
+
+[data-theme="claro"] .aluno-card-acoes button:hover,
+[data-theme="claro"] .registro-card-acoes button:hover,
+[data-theme="claro"] .cancelar-categoria-button:hover,
+[data-theme="claro"] .cancelar-opcao-button:hover,
+[data-theme="claro"] .botao-cancelar:hover,
+[data-theme="claro"] .botao-visualizar:hover,
+[data-theme="claro"] .botao-editar:hover {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .novo-material-button,
+[data-theme="claro"] .nova-categoria-button,
+[data-theme="claro"] .nova-opcao-button,
+[data-theme="claro"] .novo-aluno-button,
+[data-theme="claro"] .novo-registro-button,
+[data-theme="claro"] .botao-salvar {
+  background-color: #4338ca !important;
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .novo-material-button span,
+[data-theme="claro"] .nova-categoria-button span,
+[data-theme="claro"] .nova-opcao-button span,
+[data-theme="claro"] .novo-aluno-button span,
+[data-theme="claro"] .novo-registro-button span,
+[data-theme="claro"] .botao-salvar span {
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .novo-material-button:hover,
+[data-theme="claro"] .nova-categoria-button:hover,
+[data-theme="claro"] .nova-opcao-button:hover,
+[data-theme="claro"] .novo-aluno-button:hover,
+[data-theme="claro"] .novo-registro-button:hover,
+[data-theme="claro"] .botao-salvar:hover {
+  background-color: #3730a3 !important;
+  color: #ffffff !important;
+}
+
+
+/* ==========================================================================
+   BOTÃO DE ALTERNAR TEMA (CLARO / ESCURO)
+========================================================================== */
+
+.botao-alternar-tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-field);
+  color: var(--color-text);
+  font-size: 15px !important;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.botao-alternar-tema:hover {
+  background: var(--color-field-focus);
+  border-color: var(--color-primary-light);
+  transform: translateY(-1px);
+}
+
+.botao-alternar-tema .tema-icone {
+  font-size: 18px !important;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   MENSAGENS PADRONIZADAS (TOAST / ALERTA)
+========================================================================== */
+
+.mensagem-padronizada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+  font-size: 15px !important;
+  font-weight: 500;
+  animation: rise-in var(--duration-base) var(--ease-out);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.mensagem-padronizada.sucesso {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+}
+
+[data-theme="claro"] .mensagem-padronizada.sucesso {
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #15803d;
+}
+
+.mensagem-padronizada.erro {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+[data-theme="claro"] .mensagem-padronizada.erro {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+}
+
+.mensagem-padronizada .mensagem-conteudo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mensagem-padronizada .mensagem-icone-circulo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 14px !important;
+}
+
+.mensagem-padronizada.sucesso .mensagem-icone-circulo {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.mensagem-padronizada.erro .mensagem-icone-circulo {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.mensagem-padronizada .mensagem-fechar-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 20px !important;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity var(--duration-fast);
+}
+
+.mensagem-padronizada .mensagem-fechar-btn:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   MODAL DE CONFIRMAÇÃO PADRONIZADO
+========================================================================== */
+
+.modal-confirmacao-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 22, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+  animation: fade-in var(--duration-fast) ease-out;
+}
+
+.modal-confirmacao-caixa {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  animation: rise-in var(--duration-base) var(--ease-out);
+}
+
+.modal-confirmacao-icone {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px !important;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.modal-confirmacao-icone.perigo {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.modal-confirmacao-icone.aviso {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.modal-confirmacao-icone.primario,
+.modal-confirmacao-icone.sucesso {
+  background: rgba(113, 120, 223, 0.15);
+  color: var(--color-primary);
+  border-color: rgba(113, 120, 223, 0.35);
+}
+
+.modal-confirmacao-caixa h3 {
+  font-size: 20px !important;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--color-text);
+}
+
+.modal-confirmacao-caixa p {
+  font-size: 15px !important;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+
+.modal-confirmacao-botoes {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.modal-confirmacao-botoes button {
+  flex: 1;
+  padding: 11px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 15px !important;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.modal-confirmacao-cancelar {
+  background: var(--color-field);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.modal-confirmacao-cancelar:hover {
+  background: var(--color-field-focus);
+}
+
+.modal-confirmacao-confirmar {
+  background: #ef4444;
+  border: none;
+  color: #ffffff;
+}
+
+.modal-confirmacao-confirmar:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.modal-confirmacao-confirmar.primario {
+  background: var(--color-primary);
+}
+
+.modal-confirmacao-confirmar.primario:hover {
+  background: var(--color-primary-strong);
+}
+
+/* Modais de confirmação no Modo Claro */
+[data-theme="claro"] .modal-confirmacao-overlay,
+[data-theme="claro"] .confirmacao-overlay,
+[data-theme="claro"] .materiais-modal-overlay {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(6px);
+}
+
+[data-theme="claro"] .modal-confirmacao-caixa,
+[data-theme="claro"] .confirmacao-modal,
+[data-theme="claro"] .materiais-modal {
+  background: #ffffff !important;
+  border-color: #e0e7ff !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="claro"] .modal-confirmacao-caixa h3,
+[data-theme="claro"] .confirmacao-modal h3,
+[data-theme="claro"] .materiais-modal h3 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .modal-confirmacao-caixa p,
+[data-theme="claro"] .confirmacao-modal p,
+[data-theme="claro"] .materiais-modal p {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .modal-confirmacao-cancelar,
+[data-theme="claro"] .confirmacao-cancelar,
+[data-theme="claro"] .materiais-modal-cancelar {
+  background: #ffffff !important;
+  border-color: #e0e7ff !important;
+  color: #334155 !important;
+}
+
+[data-theme="claro"] .modal-confirmacao-cancelar:hover,
+[data-theme="claro"] .confirmacao-cancelar:hover,
+[data-theme="claro"] .materiais-modal-cancelar:hover {
+  background: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .modal-confirmacao-icone.primario,
+[data-theme="claro"] .modal-confirmacao-icone.sucesso {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+  border-color: #c7d2fe !important;
+}
+
+[data-theme="claro"] .modal-confirmacao-icone.aviso {
+  background: #fffbeb !important;
+  color: #d97706 !important;
+  border-color: #fde68a !important;
+}
+
+[data-theme="claro"] .modal-confirmacao-icone.perigo {
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+  border-color: #fca5a5 !important;
+}
+
+/* ==========================================================================
+   VISUALIZADOR PDF EMBUTIDO COM TOOLBAR DE DOWNLOAD
+========================================================================== */
+
+.material-pdf-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  margin-bottom: 20px;
+}
+
+.material-pdf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--color-field);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.material-pdf-titulo {
+  font-weight: 500;
+  font-size: 15px !important;
+  color: var(--color-text);
+}
+
+.material-pdf-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-primary);
+  color: #ffffff !important;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px !important;
+  font-weight: 600;
+  transition: background var(--duration-fast);
+}
+
+.material-pdf-download-btn:hover {
+  background: var(--color-primary-strong);
+}
+
+/* ==========================================================================
+   MODO CLARO — UPLOAD DE LAUDO (ALUNOS)
+========================================================================== */
+[data-theme="claro"] .laudo-arquivo-area {
+  background-color: #faf4fc !important;
+  border: 1px dashed #c7d2fe !important;
+  box-shadow: none !important;
+}
+
+[data-theme="claro"] .laudo-arquivo-area:hover {
+  border-color: #6366f1 !important;
+}
+
+[data-theme="claro"] .laudo-arquivo-texto strong {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .laudo-arquivo-texto p {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .laudo-arquivo-botao {
+  background-color: #4338ca !important;
+  border-color: #4338ca !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(67, 56, 202, 0.25) !important;
+}
+
+[data-theme="claro"] .laudo-arquivo-botao:hover {
+  background-color: #3730a3 !important;
+  border-color: #3730a3 !important;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, 0.35) !important;
+}
+
+[data-theme="claro"] .laudo-arquivo-nome {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .laudo-arquivo-nome span {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .alunos-page .arquivo-selecionado {
+  color: #4338ca !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="claro"] .alunos-page .arquivo-atual {
+  color: #7e22ce !important;
+  font-style: italic;
+}

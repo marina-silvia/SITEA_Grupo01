@@ -1,0 +1,1146 @@
+/* ========================================
+   ESTRUTURA PRINCIPAL
+======================================== */
+
+.professor-page {
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+
+  display: flex;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 20px;
+
+  background-color: #10121f;
+  color: #f4f4f7;
+}
+
+/* ========================================
+   TAMANHO MÍNIMO DA FONTE
+======================================== */
+
+/*
+   Todo texto dentro da área do professor
+   terá pelo menos 20px.
+
+   Títulos e subtítulos possuem tamanhos
+   próprios para preservar a hierarquia.
+*/
+
+.professor-page * {
+  font-size: max(20px, 1em) !important;
+}
+
+/* Hierarquia dos títulos */
+
+.professor-page h1 {
+  font-size: 32px !important;
+  line-height: 1.3;
+}
+
+.professor-page h2 {
+  font-size: 28px !important;
+  line-height: 1.35;
+}
+
+.professor-page h3 {
+  font-size: 24px !important;
+  line-height: 1.4;
+}
+
+.professor-page h4,
+.professor-page h5,
+.professor-page h6 {
+  font-size: 22px !important;
+  line-height: 1.4;
+}
+
+/* ========================================
+   BARRA LATERAL
+======================================== */
+
+.professor-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+
+  width: 250px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 18px 18px 16px;
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background-color: #1a1d30;
+  border-right: 1px solid #343850;
+
+  z-index: 1000;
+
+  scrollbar-width: thin;
+  scrollbar-color: #343850 transparent;
+}
+
+/* ========================================
+   CABEÇALHO DA SIDEBAR
+======================================== */
+
+.professor-sidebar-top {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  margin-bottom: 26px;
+  padding: 0;
+
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.professor-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 50px;
+  width: 50px;
+  min-width: 50px;
+
+  margin: 0;
+  padding: 0;
+}
+
+.professor-logo {
+  display: block;
+
+  width: 50px;
+  height: 50px;
+  max-width: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+/* ========================================
+   PERFIL
+======================================== */
+
+.professor-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  flex: 1 1 auto;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+.professor-profile > span {
+  display: block;
+
+  flex: 1 1 auto;
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #f4f4f7;
+
+  font-size: 20px !important;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.profile-icon {
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 42px;
+  box-sizing: border-box;
+
+  border-radius: 50%;
+  background-color: #252a45;
+}
+
+.professor-profile .profile-photo {
+  display: block;
+  overflow: hidden;
+  object-fit: cover;
+}
+
+.professor-profile .profile-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #7178df;
+  color: #9ca2ef;
+
+  font-size: 20px !important;
+  font-weight: 600;
+}
+
+/* ========================================
+   MENU LATERAL
+======================================== */
+
+.professor-menu {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+  margin-top: 0;
+
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.menu-item {
+  width: 100%;
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  padding: 8px 10px;
+
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #b8bac9;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 20px !important;
+  font-weight: 400;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+/* ========================================
+   ÍCONES DO MENU
+======================================== */
+
+.menu-item .menu-icon,
+.logout-button .menu-icon {
+  width: 24px;
+  height: 24px;
+
+  flex-shrink: 0;
+  display: block;
+
+  padding: 0;
+  box-sizing: border-box;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  color: #9ca2c9;
+
+  transition: color 0.2s ease;
+}
+
+/* ========================================
+   TEXTO DOS ITENS
+======================================== */
+
+.menu-item span,
+.logout-button span {
+  min-width: 0;
+}
+
+/* ========================================
+   HOVER
+======================================== */
+
+.menu-item:hover {
+  color: #f4f4f7;
+}
+
+.menu-item:hover .menu-icon {
+  color: #c0a8f5;
+}
+
+/* ========================================
+   ITEM ATIVO
+======================================== */
+
+.menu-item.active {
+  background: transparent;
+  color: #f4f4f7;
+  font-weight: 600;
+}
+
+.menu-item.active .menu-icon {
+  color: #9ca2ef;
+}
+
+/* ========================================
+   ACESSIBILIDADE DO MENU
+======================================== */
+
+.menu-item:focus-visible,
+.logout-button:focus-visible,
+.inicio-link:focus-visible,
+.inicio-mensagem button:focus-visible {
+  outline: 2px solid #9ca2ef;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RODAPÉ E BOTÃO SAIR
+======================================== */
+
+.professor-sidebar-footer {
+  flex-shrink: 0;
+
+  margin-top: auto;
+  padding-top: 14px;
+
+  border-top: 1px solid #343850;
+}
+
+.logout-button {
+  width: 100%;
+  min-height: 54px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+  padding: 10px;
+
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #d6a6e8;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 20px !important;
+  font-weight: 400;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.logout-button .menu-icon {
+  color: #d6a6e8;
+}
+
+.logout-button:hover {
+  background: transparent;
+  color: #f4f4f7;
+}
+
+.logout-button:hover .menu-icon {
+  color: #f4f4f7;
+}
+
+/* ========================================
+   ÁREA PRINCIPAL
+======================================== */
+
+.professor-main {
+  width: calc(100% - 250px);
+  height: 100vh;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin-left: 250px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  background-color: #10121f;
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.professor-header {
+  width: 100%;
+
+  flex-shrink: 0;
+
+  padding: 30px 40px;
+  box-sizing: border-box;
+
+  text-align: center;
+  border-bottom: 1px solid #343850;
+}
+
+.professor-header h1,
+.professor-page-title {
+  margin: 0;
+
+  color: #f4f4f7;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 32px !important;
+  font-weight: 600;
+
+  line-height: 1.3;
+}
+
+/* ========================================
+   ÁREA COM ROLAGEM
+======================================== */
+
+.professor-content-area {
+  flex: 1 1 auto;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior-y: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #343850 transparent;
+
+  background-color: #10121f;
+}
+
+/* ========================================
+   CARTÃO DA PÁGINA INICIAL
+======================================== */
+
+.professor-content {
+  width: calc(100% - 80px);
+  min-height: 300px;
+
+  margin: 24px 40px 35px;
+  padding: 30px;
+
+  box-sizing: border-box;
+
+  border-radius: 15px;
+
+  background-color: #1a1d30;
+  border: 1px solid #343850;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.inicio-titulo {
+  margin: 0;
+
+  color: #f4f4f7;
+
+  font-size: 28px !important;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.inicio-descricao {
+  margin: 8px 0 26px;
+
+  color: #b8bac9;
+
+  font-size: 20px !important;
+  line-height: 1.7;
+}
+
+/* ========================================
+   TRÊS COLUNAS
+======================================== */
+
+.inicio-colunas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+  gap: 18px;
+
+  width: 100%;
+}
+
+.inicio-coluna {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 300px;
+
+  padding: 20px 17px;
+  box-sizing: border-box;
+
+  border: 1px solid #343850;
+  border-radius: 12px;
+
+  background-color: #20243a;
+}
+
+.inicio-coluna-cabecalho {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  min-width: 0;
+
+  padding-bottom: 18px;
+  border-bottom: 1px solid #343850;
+}
+
+.inicio-icone {
+  width: 46px;
+  height: 46px;
+
+  flex: 0 0 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+}
+
+.inicio-icone-favoritos {
+  color: #d6a6e8;
+  background-color: rgba(214, 166, 232, 0.12);
+}
+
+.inicio-icone-alunos {
+  color: #9ca2ef;
+  background-color: rgba(156, 162, 239, 0.12);
+}
+
+.inicio-icone-registros {
+  color: #b8bac9;
+  background-color: rgba(184, 186, 201, 0.1);
+}
+
+.inicio-titulo-grupo {
+  min-width: 0;
+}
+
+.inicio-titulo-grupo h3 {
+  margin: 0;
+
+  color: #f4f4f7;
+
+  font-size: 24px !important;
+  font-weight: 600;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.inicio-titulo-grupo p {
+  margin: 5px 0 0;
+
+  color: #b8bac9;
+
+  font-size: 20px !important;
+  line-height: 1.5;
+}
+
+/* ========================================
+   ITENS DAS LISTAS
+======================================== */
+
+.inicio-lista {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.inicio-item {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+  min-width: 0;
+
+  padding: 17px 0;
+
+  border-bottom: 1px solid rgba(52, 56, 80, 0.75);
+}
+
+.inicio-item:last-child {
+  border-bottom: none;
+}
+
+.inicio-item-icone {
+  flex: 0 0 20px;
+  color: #9ca2ef;
+}
+
+.inicio-item-textos {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+  min-width: 0;
+}
+
+.inicio-item-titulo {
+  display: -webkit-box;
+  overflow: hidden;
+
+  color: #f4f4f7;
+
+  font-size: 20px !important;
+  font-weight: 500;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.inicio-item-detalhe {
+  color: #b8bac9;
+
+  font-size: 20px !important;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.inicio-avatar {
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid #7178df;
+
+  background-color: #252a45;
+  color: #c0a8f5;
+
+  font-size: 20px !important;
+  font-weight: 600;
+}
+
+.inicio-estado {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-height: 105px;
+
+  margin: 0;
+  padding: 18px 0;
+
+  color: #b8bac9;
+
+  font-size: 20px !important;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   LINKS DAS COLUNAS
+======================================== */
+
+.inicio-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+
+  margin-top: auto;
+  padding: 12px 0 0;
+
+  border: none;
+  border-top: 1px solid #343850;
+
+  background: transparent;
+  color: #c0a8f5;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 20px !important;
+  font-weight: 500;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.inicio-link:hover {
+  color: #f4f4f7;
+}
+
+.inicio-link svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   MENSAGEM DE ERRO
+======================================== */
+
+.inicio-mensagem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin: 0 0 22px;
+  padding: 15px;
+
+  border: 1px solid #79516f;
+  border-radius: 10px;
+
+  background-color: rgba(214, 166, 232, 0.08);
+}
+
+.inicio-mensagem p {
+  flex: 1 1 220px;
+
+  margin: 0;
+  color: #f4f4f7;
+
+  font-size: 20px !important;
+  line-height: 1.6;
+}
+
+.inicio-mensagem button {
+  min-height: 50px;
+
+  padding: 9px 14px;
+
+  border: 1px solid #7178df;
+  border-radius: 8px;
+
+  background-color: #252a45;
+  color: #f4f4f7;
+
+  font-family: inherit;
+  font-size: 20px !important;
+
+  cursor: pointer;
+}
+
+/* ========================================
+   TÍTULO EXTERNO DA PÁGINA INICIAL
+======================================== */
+
+.inicio-titulo-externo {
+  width: auto;
+
+  margin: 0;
+  padding: 0;
+
+  color: #f4f4f7;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 32px !important;
+  font-weight: 600;
+  line-height: 1.3;
+
+  text-align: left;
+}
+
+.professor-content-area > .inicio-titulo-externo {
+  margin: 28px 32px 0;
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 1100px) {
+  .professor-content {
+    width: calc(100% - 50px);
+    margin: 25px;
+    padding: 24px;
+  }
+
+  .inicio-colunas {
+    gap: 12px;
+  }
+
+  .inicio-coluna {
+    padding: 17px 13px;
+  }
+
+  .inicio-coluna-cabecalho {
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .inicio-icone {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .professor-sidebar {
+    width: 210px;
+    padding: 16px 12px;
+  }
+
+  .professor-main {
+    width: calc(100% - 210px);
+    margin-left: 210px;
+  }
+
+  .professor-sidebar-top {
+    gap: 6px;
+  }
+
+  .professor-logo-container {
+    flex-basis: 42px;
+    width: 42px;
+    min-width: 42px;
+  }
+
+  .professor-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .professor-profile {
+    gap: 6px;
+  }
+
+  .profile-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .professor-menu {
+    gap: 10px;
+  }
+
+  .menu-item,
+  .logout-button {
+    gap: 9px;
+    padding: 8px 6px;
+  }
+
+  .professor-header {
+    padding: 26px 25px;
+  }
+
+  .inicio-colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-coluna {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .inicio-coluna-cabecalho {
+    align-items: center;
+  }
+
+  .inicio-estado {
+    min-height: 70px;
+  }
+
+  .professor-content-area > .inicio-titulo-externo {
+    margin: 24px 25px 0;
+  }
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+  .professor-page {
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+
+    flex-direction: column;
+  }
+
+  .professor-sidebar {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 45vh;
+
+    padding: 10px 14px;
+    flex-shrink: 0;
+
+    border-right: none;
+    border-bottom: 1px solid #343850;
+  }
+
+  .professor-sidebar-top {
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .professor-logo-container {
+    flex-basis: 44px;
+    width: 44px;
+    min-width: 44px;
+  }
+
+  .professor-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .professor-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 5px;
+    margin-top: 0;
+  }
+
+  .menu-item {
+    min-width: 0;
+    min-height: 54px;
+
+    gap: 7px;
+    padding: 6px;
+
+    font-size: 20px !important;
+  }
+
+  .menu-item .menu-icon,
+  .logout-button .menu-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .professor-sidebar-footer {
+    display: block;
+
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  .logout-button {
+    min-height: 54px;
+    padding: 5px;
+  }
+
+  .professor-main {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    flex: 1 1 auto;
+    margin-left: 0;
+  }
+
+  .professor-header {
+    padding: 20px 15px;
+  }
+
+  .professor-header h1,
+  .professor-page-title {
+    font-size: 28px !important;
+  }
+
+  .professor-content {
+    width: calc(100% - 30px);
+    min-height: 250px;
+
+    margin: 16px 15px;
+    padding: 20px;
+  }
+
+  .inicio-titulo {
+    font-size: 28px !important;
+  }
+
+  .inicio-descricao {
+    margin-bottom: 20px;
+  }
+
+  .inicio-colunas {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .inicio-coluna {
+    padding: 17px;
+  }
+
+  .inicio-titulo-grupo h3 {
+    font-size: 24px !important;
+  }
+
+  .inicio-item {
+    padding: 15px 0;
+  }
+
+  .professor-content-area > .inicio-titulo-externo {
+    margin: 20px 15px 0;
+    font-size: 28px !important;
+  }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-item,
+  .logout-button,
+  .professor-logo,
+  .menu-icon,
+  .inicio-link {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   MODO CLARO — PROFESSOR
+========================================================================== */
+[data-theme="claro"] .professor-page {
+  background-color: #faf4fc !important;
+}
+
+[data-theme="claro"] .professor-content {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="claro"] .inicio-titulo {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .inicio-descricao {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .inicio-coluna {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+}
+
+[data-theme="claro"] .inicio-coluna-cabecalho {
+  border-bottom: 1px solid #e0e7ff !important;
+}
+
+[data-theme="claro"] .inicio-titulo-grupo h3 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .inicio-titulo-grupo p {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .inicio-item {
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+[data-theme="claro"] .inicio-item-titulo {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .inicio-item-detalhe,
+[data-theme="claro"] .inicio-estado {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .inicio-link {
+  border-top: 1px solid #e0e7ff !important;
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .inicio-link:hover {
+  background-color: transparent !important;
+  color: #312e81 !important;
+}
+
+[data-theme="claro"] .inicio-icone-favoritos {
+  background-color: #f3e8ff !important;
+  color: #7c3aed !important;
+}
+
+[data-theme="claro"] .inicio-icone-alunos {
+  background-color: #e0e7ff !important;
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .inicio-icone-registros {
+  background-color: #ede9fe !important;
+  color: #5b21b6 !important;
+}
+
+[data-theme="claro"] .inicio-avatar {
+  background: linear-gradient(135deg, #e0e7ff, #ede9fe) !important;
+  border-color: #c7d2fe !important;
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .inicio-item-icone {
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .logout-button {
+  color: #344358 !important;
+}
+
+[data-theme="claro"] .logout-button:hover {
+  background-color: #fee2e2 !important;
+  color: #dc2626 !important;
+}
+
+
+

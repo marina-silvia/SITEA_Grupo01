@@ -1,0 +1,723 @@
+/* ========================================
+   PÁGINA DE PROFESSORES
+======================================== */
+
+.professores-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 32px;
+  box-sizing: border-box;
+
+  color: #f4f4f7;
+
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.professores-header {
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-bottom: 35px;
+}
+
+
+.professores-titulo-area {
+  flex: 1;
+}
+
+
+.professores-titulo-area h2 {
+  margin: 0 0 6px;
+
+  color: #f4f4f7;
+
+  font-size: 24px;
+  font-weight: 600;
+}
+
+
+.professores-titulo-area p {
+  margin: 0;
+
+  color: #b8bac9;
+
+  font-size: 14px;
+  font-weight: 400;
+}
+
+
+/* ========================================
+   MENSAGEM DE SUCESSO / ERRO
+======================================== */
+
+.professor-mensagem {
+  position: fixed;
+
+  top: 25px;
+  right: 25px;
+
+  z-index: 1000;
+
+  min-width: 270px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 17px;
+
+  border-radius: 9px;
+
+  background: #1a1d30;
+
+  border: 1px solid #343850;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+  color: #f4f4f7;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  animation: mensagemEntrada 0.25s ease;
+}
+
+
+.professor-mensagem.sucesso {
+  border-color: #7178df;
+}
+
+
+.professor-mensagem.erro {
+  border-color: #d6a6e8;
+}
+
+
+.mensagem-icone {
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #7178df;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+.professor-mensagem.erro .mensagem-icone {
+  background: #d6a6e8;
+}
+
+
+@keyframes mensagemEntrada {
+
+  from {
+    opacity: 0;
+
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ========================================
+   LISTA
+======================================== */
+
+.professores-lista {
+  width: 100%;
+}
+
+
+/* ========================================
+   GRID DE PROFESSORES
+======================================== */
+
+.professores-grid {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* ========================================
+   CARD DO PROFESSOR
+======================================== */
+
+.professor-card {
+  min-height: 150px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  background: #1a1d30;
+
+  border: 1px solid #343850;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.professor-card:hover {
+  border-color: #7178df;
+
+  transform: translateY(-2px);
+}
+
+
+/* ========================================
+   CONTEÚDO DO CARD
+======================================== */
+
+.professor-card-conteudo {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+
+.professor-inicial {
+  position: relative;
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: #252a45;
+
+  border: 1px solid #7178df;
+
+  color: #9ca2ef;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.professor-avatar-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+.professor-informacoes {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.professor-card-label {
+  color: #85889d;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+
+.professor-informacoes h3 {
+  margin: 0;
+
+  color: #f4f4f7;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  word-break: break-word;
+}
+
+
+.professor-informacoes p {
+  margin: 0;
+
+  color: #b8bac9;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  word-break: break-word;
+}
+
+
+/* ========================================
+   AÇÕES DOS CARDS
+======================================== */
+
+.professor-acoes {
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 20px;
+}
+
+
+.promover-professor-button {
+  height: 36px;
+
+  padding: 0 15px;
+
+  border: 1px solid #343850;
+
+  border-radius: 8px;
+
+  background: #252a45;
+
+  color: #9ca2ef;
+
+  font-family: 'Poppins', Arial, sans-serif;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.promover-professor-button:hover {
+  border-color: #7178df;
+
+  background: #7178df;
+
+  color: #ffffff;
+}
+
+
+.promover-professor-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   ESTADO VAZIO / CARREGAMENTO
+======================================== */
+
+.professores-vazia {
+  width: 100%;
+  min-height: 250px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 30px;
+
+  text-align: center;
+}
+
+
+.professores-vazia h3 {
+  margin: 0 0 7px;
+
+  color: #f4f4f7;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+.professores-vazia p {
+  margin: 0;
+
+  color: #85889d;
+
+  font-size: 12px;
+}
+
+
+/* ========================================
+   MODAL DE CONFIRMAÇÃO
+======================================== */
+
+.confirmacao-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  background: rgba(16, 18, 31, 0.78);
+}
+
+
+.confirmacao-modal {
+  width: 100%;
+  max-width: 410px;
+
+  box-sizing: border-box;
+
+  padding: 30px;
+
+  border-radius: 14px;
+
+  background: #1a1d30;
+
+  border: 1px solid #343850;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+  text-align: center;
+
+  animation: modalEntrada 0.2s ease;
+}
+
+
+@keyframes modalEntrada {
+
+  from {
+    opacity: 0;
+
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+}
+
+
+.confirmacao-icone {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 17px;
+
+  border-radius: 50%;
+
+  background: #252a45;
+
+  border: 1px solid #7178df;
+
+  color: #9ca2ef;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+.confirmacao-modal h3 {
+  margin: 0 0 10px;
+
+  color: #f4f4f7;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+.confirmacao-modal p {
+  margin: 0;
+
+  color: #b8bac9;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+.confirmacao-modal strong {
+  color: #f4f4f7;
+}
+
+
+/* ========================================
+   AÇÕES DO MODAL
+======================================== */
+
+.confirmacao-acoes {
+  display: flex;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 25px;
+}
+
+
+.confirmacao-cancelar,
+.confirmacao-confirmar {
+  min-width: 100px;
+  height: 38px;
+
+  padding: 0 16px;
+
+  border-radius: 8px;
+
+  font-family: 'Poppins', Arial, sans-serif;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.confirmacao-cancelar {
+  border: 1px solid #343850;
+
+  background: transparent;
+
+  color: #b8bac9;
+}
+
+
+.confirmacao-cancelar:hover {
+  background: #252a45;
+}
+
+
+.confirmacao-confirmar {
+  border: none;
+
+  background: #7178df;
+
+  color: #ffffff;
+}
+
+
+.confirmacao-confirmar:hover {
+  background: #858be5;
+}
+
+
+.confirmacao-cancelar:disabled,
+.confirmacao-confirmar:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 900px) {
+
+  .professores-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .professores-header {
+    flex-direction: column;
+  }
+
+
+  .professores-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .professor-card {
+    min-height: auto;
+  }
+
+
+  .professor-card-conteudo {
+    align-items: flex-start;
+  }
+
+
+  .professor-acoes {
+    flex-direction: column;
+  }
+
+
+  .promover-professor-button {
+    width: 100%;
+  }
+
+
+  .professor-mensagem {
+    top: 15px;
+    right: 15px;
+    left: 15px;
+
+    min-width: 0;
+  }
+
+
+  .confirmacao-acoes {
+    flex-direction: column-reverse;
+  }
+
+
+  .confirmacao-cancelar,
+  .confirmacao-confirmar {
+    width: 100%;
+  }
+
+}
+
+/* ==========================================================================
+   MODO CLARO — PROFESSORES (ADMIN)
+========================================================================== */
+[data-theme="claro"] .professores-page {
+  background-color: #faf4fc !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .professores-titulo-area h2 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .professores-titulo-area p {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .professor-card,
+[data-theme="claro"] .professor-admin-card,
+[data-theme="claro"] .professores-vazia {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .professor-card:hover,
+[data-theme="claro"] .professor-admin-card:hover {
+  border-color: #c7d2fe !important;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12) !important;
+}
+
+[data-theme="claro"] .professor-nome {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .professor-email {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .confirmacao-cancelar {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #334155 !important;
+}
+
+[data-theme="claro"] .confirmacao-cancelar:hover {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .professor-informacoes h3 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .professor-informacoes p {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .professor-card-label {
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .professor-inicial {
+  background: linear-gradient(135deg, #e0e7ff, #ede9fe) !important;
+  border-color: #c7d2fe !important;
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .promover-professor-button {
+  background: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #334155 !important;
+}
+
+[data-theme="claro"] .promover-professor-button:hover {
+  background: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+

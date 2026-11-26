@@ -1,0 +1,931 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+button,
+input {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   PÁGINA
+========================= */
+
+.login-page {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: #10121f;
+
+  overflow: hidden;
+}
+
+/* =========================
+   AURORA
+========================= */
+
+.login-page::before {
+  content: '';
+
+  position: absolute;
+  inset: -20%;
+
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(113, 120, 223, 0.16),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(214, 166, 232, 0.12),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 50% 90%,
+      rgba(113, 120, 223, 0.10),
+      transparent 30%
+    );
+
+  filter: blur(35px);
+
+  animation:
+    login-aurora
+    12s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+@keyframes login-aurora {
+
+  0% {
+    transform:
+      translate3d(-2%, -1%, 0)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate3d(2%, 2%, 0)
+      scale(1.05);
+  }
+
+  100% {
+    transform:
+      translate3d(-1%, 1%, 0)
+      scale(1.02);
+  }
+}
+
+/* =========================
+   PARTÍCULAS
+========================= */
+
+.login-particles {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(156, 162, 239, 0.45);
+
+  box-shadow:
+    0 0 8px
+    rgba(156, 162, 239, 0.35);
+
+  opacity: 0;
+
+  animation:
+    particle-fall
+    linear
+    infinite;
+}
+
+@keyframes particle-fall {
+
+  0% {
+    transform:
+      translateY(-20px);
+
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  80% {
+    opacity: 0.45;
+  }
+
+  100% {
+    transform:
+      translateY(110vh);
+
+    opacity: 0;
+  }
+}
+
+.particle-1 {
+  left: 5%;
+  animation-duration: 9s;
+  animation-delay: 0s;
+}
+
+.particle-2 {
+  left: 11%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 12s;
+  animation-delay: 2s;
+}
+
+.particle-3 {
+  left: 18%;
+  animation-duration: 10s;
+  animation-delay: 4s;
+}
+
+.particle-4 {
+  left: 25%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 14s;
+  animation-delay: 1s;
+}
+
+.particle-5 {
+  left: 32%;
+  animation-duration: 11s;
+  animation-delay: 5s;
+}
+
+.particle-6 {
+  left: 39%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 13s;
+  animation-delay: 3s;
+}
+
+.particle-7 {
+  left: 46%;
+  animation-duration: 10s;
+  animation-delay: 6s;
+}
+
+.particle-8 {
+  left: 53%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 15s;
+  animation-delay: 2s;
+}
+
+.particle-9 {
+  left: 60%;
+  animation-duration: 11s;
+  animation-delay: 7s;
+}
+
+.particle-10 {
+  left: 67%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 13s;
+  animation-delay: 4s;
+}
+
+.particle-11 {
+  left: 73%;
+  animation-duration: 9s;
+  animation-delay: 1s;
+}
+
+.particle-12 {
+  left: 79%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 14s;
+  animation-delay: 5s;
+}
+
+.particle-13 {
+  left: 84%;
+  animation-duration: 10s;
+  animation-delay: 3s;
+}
+
+.particle-14 {
+  left: 89%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 12s;
+  animation-delay: 6s;
+}
+
+.particle-15 {
+  left: 94%;
+  animation-duration: 15s;
+  animation-delay: 2s;
+}
+
+.particle-16 {
+  left: 22%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 11s;
+  animation-delay: 8s;
+}
+
+.particle-17 {
+  left: 57%;
+  animation-duration: 13s;
+  animation-delay: 9s;
+}
+
+.particle-18 {
+  left: 76%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 10s;
+  animation-delay: 7s;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.login-container {
+  position: relative;
+
+  z-index: 1;
+
+  width: 900px;
+  max-width: calc(100vw - 40px);
+  min-height: 560px;
+
+  display: flex;
+
+  overflow: hidden;
+
+  background: #1a1d30;
+
+  border: 1px solid #343850;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 25px 70px
+    rgba(0, 0, 0, 0.35);
+}
+
+/* =========================
+   IMAGEM / LOGO
+========================= */
+
+.login-image {
+  width: 46%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 45px 30px;
+
+  background: transparent;
+
+  border: none;
+}
+
+.image-placeholder {
+  width: 100%;
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+}
+
+.logo-animation {
+  position: relative;
+
+  width: 100%;
+  max-width: 320px;
+
+  /* CORREÇÃO: reserva espaço para a logo */
+  height: 300px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+}
+
+.sitea-logo {
+  position: absolute;
+
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+
+  display: block;
+
+  opacity: 0;
+
+  transform: none;
+
+  border: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+
+  transition:
+    opacity 0.7s ease-in-out;
+}
+
+.sitea-logo.active {
+  opacity: 1;
+}
+
+/* =========================
+   SLOGAN
+========================= */
+
+.login-slogan {
+  min-height: 48px;
+
+  margin-top: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #f4f4f7;
+
+  font-family: 'Poppins', sans-serif;
+
+  font-size: 36px;
+  font-weight: 700;
+
+  letter-spacing: 0;
+  line-height: 1.2;
+
+  text-align: center;
+
+  /* MAIS PRÓXIMO DA LOGO */
+  transform: translateY(-20px);
+}
+
+.typing-text {
+  white-space: nowrap;
+}
+
+.typing-cursor {
+  margin-left: 4px;
+
+  color: #9ca2ef;
+
+  font-weight: 400;
+
+  animation:
+    typing-cursor-blink
+    1s
+    step-end
+    infinite;
+}
+
+@keyframes typing-cursor-blink {
+
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.login-content {
+  width: 54%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 55px 55px;
+}
+
+.login-header {
+  margin-bottom: 30px;
+}
+
+.login-header h1 {
+  margin-bottom: 7px;
+
+  color: #f4f4f7;
+
+  font-size: 30px;
+  font-weight: 600;
+
+  line-height: 1.2;
+}
+
+.login-header p {
+  color: #b8bac9;
+
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+.login-form {
+  width: 100%;
+}
+
+.form-group {
+  width: 100%;
+
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #f4f4f7;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  height: 48px;
+
+  padding: 0 16px;
+
+  color: #f4f4f7;
+
+  background: #252a45;
+
+  border: 1px solid #343850;
+
+  border-radius: 9px;
+
+  outline: none;
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #85889d;
+}
+
+.form-group input:focus {
+  border-color: #7178df;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(113, 120, 223, 0.10);
+}
+
+/* =========================
+   SENHA
+========================= */
+
+.password-container {
+  position: relative;
+
+  width: 100%;
+}
+
+.password-container input {
+  padding-right: 85px;
+}
+
+.password-toggle {
+  position: absolute;
+
+  top: 50%;
+  right: 13px;
+
+  transform:
+    translateY(-50%);
+
+  border: none;
+  background: transparent;
+
+  color: #9ca2ef;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  padding: 5px;
+}
+
+.password-toggle:hover {
+  color: #d6a6e8;
+}
+
+/* =========================
+   ESQUECI SENHA
+========================= */
+
+.forgot-password {
+  display: block;
+
+  margin-top: -3px;
+  margin-bottom: 20px;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #9ca2ef;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.forgot-password:hover {
+  color: #d6a6e8;
+}
+
+/* =========================
+   MENSAGENS
+========================= */
+
+.login-message {
+  margin-bottom: 15px;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+.login-message.error {
+  color: #d99aa8;
+}
+
+.login-message.success {
+  color: #a9d6c2;
+}
+
+/* =========================
+   BOTÃO
+========================= */
+
+.login-button {
+  width: 100%;
+  height: 48px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #7178df;
+
+  color: #f4f4f7;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.login-button:hover:not(:disabled) {
+  background: #9ca2ef;
+}
+
+.login-button:active:not(:disabled) {
+  transform:
+    translateY(1px);
+}
+
+.login-button:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+.login-links {
+  margin-top: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  color: #b8bac9;
+
+  font-size: 11px;
+
+  flex-wrap: wrap;
+}
+
+.login-links button {
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #d6a6e8;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.login-links button:hover {
+  color: #9ca2ef;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 760px) {
+
+  .login-page {
+    padding: 15px;
+
+    overflow-y: auto;
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 520px;
+
+    min-height: auto;
+
+    flex-direction: column;
+  }
+
+  .login-image {
+    width: 100%;
+
+    min-height: 300px;
+
+    padding: 30px;
+
+    border-right: none;
+
+    border-bottom: none;
+  }
+
+  .logo-animation {
+    height: 210px;
+  }
+
+  .login-content {
+    width: 100%;
+
+    padding: 40px 35px;
+  }
+
+  .login-slogan {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .login-page {
+    padding: 10px;
+  }
+
+  .login-container {
+    max-width: 100%;
+
+    border-radius: 18px;
+  }
+
+  .login-image {
+    min-height: 260px;
+
+    padding: 25px 20px;
+  }
+
+  .logo-animation {
+    height: 190px;
+  }
+
+  .login-content {
+    padding: 35px 25px;
+  }
+
+  .login-header h1 {
+    font-size: 27px;
+  }
+
+  .login-slogan {
+    font-size: 30px;
+  }
+
+  .login-links {
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   BOTÃO VOLTAR PARA A APRESENTAÇÃO
+========================================================= */
+
+.login-content .back-presentation-button,
+.back-presentation-button {
+  position: absolute;
+
+  top: 24px;
+  left: 24px;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #343850;
+  border-radius: 10px;
+
+  background: #1A1D30;
+  color: #F4F4F7;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+
+  cursor: pointer;
+
+  z-index: 20;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.login-content .back-presentation-button:hover,
+.back-presentation-button:hover {
+  background: #252A45;
+  border-color: #7178DF;
+  color: #9CA2EF;
+
+  transform: translateX(-3px);
+}
+
+.login-content .back-presentation-button:focus,
+.back-presentation-button:focus {
+  outline: none;
+  border-color: #7178DF;
+}
+
+.login-content .back-presentation-button:active,
+.back-presentation-button:active {
+  transform: translateX(-1px);
+}
+
+/* ==========================================================================
+   MODO CLARO — LOGIN
+========================================================================== */
+[data-theme="claro"] .login-page {
+  background: #faf4fc !important;
+}
+
+[data-theme="claro"] .login-container {
+  background: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="claro"] .login-image,
+[data-theme="claro"] .image-placeholder,
+[data-theme="claro"] .logo-animation {
+  background: transparent !important;
+  border: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+[data-theme="claro"] .sitea-logo {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+[data-theme="claro"] .login-content .back-presentation-button {
+  background: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .login-content .back-presentation-button:hover {
+  background: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .login-header h1 {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .login-header p {
+  color: #1c304c !important;
+}
+
+[data-theme="claro"] .login-form-group label {
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .login-form-group input {
+  background: #ffffff !important;
+  border: 1px solid #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .login-links a,
+[data-theme="claro"] .login-links p {
+  color: #1c304c !important;
+}
