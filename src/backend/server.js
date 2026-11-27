@@ -8,7 +8,7 @@ const pool = require("./db");
 const mammoth = require("mammoth");
 
 const app = express();
-const PORT = 3001;
+const PORT = Number(process.env.PORT) || 3001;
 
 // ========================================
 // REGISTRAR ATIVIDADE NO HISTÓRICO
@@ -2950,6 +2950,15 @@ app.delete("/api/materiais/:id", async (req, res) => {
     }
     const arquivoUrl = materiais[0].arquivo_url;
 
+    await conexao.query(
+      `DELETE FROM publicacao_comunidade
+       WHERE conteudo_id = ? AND (texto IS NULL OR TRIM(texto) = '')`,
+      [materialId]
+    );
+    await conexao.query(
+      `UPDATE publicacao_comunidade SET conteudo_id = NULL WHERE conteudo_id = ?`,
+      [materialId]
+    );
     await conexao.query(`DELETE FROM favorito WHERE conteudo_id = ?`, [materialId]);
     await conexao.query(`DELETE FROM pontuacao_questionario WHERE conteudo_id = ?`, [materialId]);
     await conexao.query(
@@ -3758,15 +3767,887 @@ app.get("/api/historico", async (req, res) => {
 });
 
 /* =========================================
+   COMUNIDADE — GARANTIR TABELAS NO BANCO
+========================================= */
+
+async function garantirTabelasComunidade() {
+  try {
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS publicacao_comunidade (
+        id_publicacao int NOT NULL AUTO_INCREMENT,
+        professor_id int NOT NULL,
+        conteudo_id int DEFAULT NULL,
+        texto text COLLATE utf8mb4_unicode_ci,
+        criado_em timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+        atualizado_em timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY (id_publicacao),
+        KEY fk_publicacao_professor (professor_id),
+        KEY fk_publicacao_conteudo (conteudo_id),
+        CONSTRAINT fk_publicacao_conteudo FOREIGN KEY (conteudo_id) REFERENCES conteudo (id_conteudo) ON DELETE SET NULL ON UPDATE CASCADE,
+        CONSTRAINT fk_publicacao_professor FOREIGN KEY (professor_id) REFERENCES usuario (id_usuario) ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    `);
+
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS curtida_publicacao (
+        publicacao_id int NOT NULL,
+        professor_id int NOT NULL,
+        criado_em timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (publicacao_id, professor_id),
+        KEY fk_curtida_professor (professor_id),
+        CONSTRAINT fk_curtida_professor FOREIGN KEY (professor_id) REFERENCES usuario (id_usuario) ON DELETE CASCADE ON UPDATE CASCADE,
+        CONSTRAINT fk_curtida_publicacao FOREIGN KEY (publicacao_id) REFERENCES publicacao_comunidade (id_publicacao) ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    `);
+
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS comentario_publicacao (
+        id_comentario int NOT NULL AUTO_INCREMENT,
+        publicacao_id int NOT NULL,
+        professor_id int NOT NULL,
+        texto text COLLATE utf8mb4_unicode_ci NOT NULL,
+        criado_em timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+        atualizado_em timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY (id_comentario),
+        KEY fk_comentario_publicacao (publicacao_id),
+        KEY fk_comentario_professor (professor_id),
+        CONSTRAINT fk_comentario_professor FOREIGN KEY (professor_id) REFERENCES usuario (id_usuario) ON DELETE CASCADE ON UPDATE CASCADE,
+        CONSTRAINT fk_comentario_publicacao FOREIGN KEY (publicacao_id) REFERENCES publicacao_comunidade (id_publicacao) ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    `);
+
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS denuncia_publicacao (
+        id_denuncia int NOT NULL AUTO_INCREMENT,
+        publicacao_id int NOT NULL,
+        professor_denunciante_id int NOT NULL,
+        motivo varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+        status enum('pendente','mantida','excluida') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pendente',
+        administrador_id int DEFAULT NULL,
+        analisado_em timestamp NULL DEFAULT NULL,
+        criado_em timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id_denuncia),
+        UNIQUE KEY uq_denuncia_publicacao_professor (publicacao_id, professor_denunciante_id),
+        KEY fk_denuncia_professor (professor_denunciante_id),
+        KEY fk_denuncia_administrador (administrador_id),
+        CONSTRAINT fk_denuncia_administrador FOREIGN KEY (administrador_id) REFERENCES usuario (id_usuario) ON DELETE SET NULL ON UPDATE CASCADE,
+        CONSTRAINT fk_denuncia_professor FOREIGN KEY (professor_denunciante_id) REFERENCES usuario (id_usuario) ON DELETE CASCADE ON UPDATE CASCADE,
+        CONSTRAINT fk_denuncia_publicacao FOREIGN KEY (publicacao_id) REFERENCES publicacao_comunidade (id_publicacao) ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    `);
+  } catch (erro) {
+    console.error("Erro ao garantir tabelas da comunidade:", erro.message);
+  }
+}
+
+async function buscarUsuarioPorPerfil(usuarioId, perfilId) {
+  const [linhas] = await pool.query(
+    `SELECT id_usuario, nome, foto_perfil
+     FROM usuario
+     WHERE id_usuario = ? AND perfil_id = ?
+     LIMIT 1`,
+    [usuarioId, perfilId]
+  );
+  return linhas[0] || null;
+}
+
+/* =========================================
+   COMUNIDADE — LISTAR PUBLICAÇÕES
+========================================= */
+
+app.get("/api/comunidade/publicacoes", async (req, res) => {
+  try {
+    const professorId = Number(req.query.professor_id || 0);
+
+    const [publicacoes] = await pool.query(
+      `SELECT
+         p.id_publicacao,
+         p.professor_id,
+         p.conteudo_id,
+         p.texto,
+         p.criado_em,
+         p.atualizado_em,
+         u.nome AS autor_nome,
+         u.foto_perfil AS autor_foto,
+         c.titulo AS material_titulo,
+         c.texto_conteudo AS material_texto,
+         c.arquivo_url AS material_arquivo,
+         c.status AS material_status
+       FROM publicacao_comunidade p
+       INNER JOIN usuario u ON u.id_usuario = p.professor_id
+       LEFT JOIN conteudo c
+         ON c.id_conteudo = p.conteudo_id AND c.status = 'publicado'
+       ORDER BY p.criado_em DESC, p.id_publicacao DESC`
+    );
+
+    if (publicacoes.length === 0) {
+      return res.json({ publicacoes: [] });
+    }
+
+    const idsPublicacoes = publicacoes.map((p) => p.id_publicacao);
+    const placeholders = idsPublicacoes.map(() => "?").join(",");
+
+    const [contagemCurtidas] = await pool.query(
+      `SELECT publicacao_id, COUNT(*) AS total
+       FROM curtida_publicacao
+       WHERE publicacao_id IN (${placeholders})
+       GROUP BY publicacao_id`,
+      idsPublicacoes
+    );
+
+    const mapaCurtidas = new Map(
+      contagemCurtidas.map((c) => [Number(c.publicacao_id), Number(c.total)])
+    );
+
+    let minhasCurtidas = new Set();
+    let minhasDenuncias = new Set();
+
+    if (Number.isInteger(professorId) && professorId > 0) {
+      const [curtidasProf] = await pool.query(
+        `SELECT publicacao_id
+         FROM curtida_publicacao
+         WHERE professor_id = ? AND publicacao_id IN (${placeholders})`,
+        [professorId, ...idsPublicacoes]
+      );
+      minhasCurtidas = new Set(curtidasProf.map((c) => Number(c.publicacao_id)));
+
+      const [denunciasProf] = await pool.query(
+        `SELECT publicacao_id
+         FROM denuncia_publicacao
+         WHERE professor_denunciante_id = ? AND publicacao_id IN (${placeholders})`,
+        [professorId, ...idsPublicacoes]
+      );
+      minhasDenuncias = new Set(denunciasProf.map((d) => Number(d.publicacao_id)));
+    }
+
+    const [comentarios] = await pool.query(
+      `SELECT
+         cm.id_comentario,
+         cm.publicacao_id,
+         cm.professor_id,
+         cm.texto,
+         cm.criado_em,
+         u.nome AS autor_nome,
+         u.foto_perfil AS autor_foto
+       FROM comentario_publicacao cm
+       INNER JOIN usuario u ON u.id_usuario = cm.professor_id
+       WHERE cm.publicacao_id IN (${placeholders})
+       ORDER BY cm.criado_em ASC, cm.id_comentario ASC`,
+      idsPublicacoes
+    );
+
+    const mapaComentarios = new Map();
+    for (const c of comentarios) {
+      const pubId = Number(c.publicacao_id);
+      if (!mapaComentarios.has(pubId)) mapaComentarios.set(pubId, []);
+      mapaComentarios.get(pubId).push(c);
+    }
+
+    const conteudosIds = [
+      ...new Set(
+        publicacoes
+          .map((p) => Number(p.conteudo_id))
+          .filter((id) => Number.isInteger(id) && id > 0)
+      ),
+    ];
+
+    const mapaCategoriasMaterial = new Map();
+    if (conteudosIds.length > 0) {
+      const catPlaceholders = conteudosIds.map(() => "?").join(",");
+      const [cats] = await pool.query(
+        `SELECT cc.conteudo_id, cat.id_categoria, cat.nome
+         FROM conteudo_categoria cc
+         INNER JOIN categoria cat ON cat.id_categoria = cc.categoria_id
+         WHERE cc.conteudo_id IN (${catPlaceholders})
+         ORDER BY cat.nome ASC`,
+        conteudosIds
+      );
+      for (const cat of cats) {
+        const cId = Number(cat.conteudo_id);
+        if (!mapaCategoriasMaterial.has(cId)) mapaCategoriasMaterial.set(cId, []);
+        mapaCategoriasMaterial.get(cId).push({
+          id_categoria: cat.id_categoria,
+          nome: cat.nome,
+        });
+      }
+    }
+
+    const publicacoesFormatadas = publicacoes.map((pub) => {
+      const idPub = Number(pub.id_publicacao);
+      const listaComentarios = mapaComentarios.get(idPub) || [];
+      const materialCompartilhado =
+        pub.conteudo_id && pub.material_titulo
+          ? {
+              id_conteudo: Number(pub.conteudo_id),
+              titulo: pub.material_titulo,
+              arquivo_url: pub.material_arquivo || null,
+              categorias: mapaCategoriasMaterial.get(Number(pub.conteudo_id)) || [],
+            }
+          : null;
+
+      return {
+        id_publicacao: idPub,
+        professor_id: Number(pub.professor_id),
+        autor_nome: pub.autor_nome,
+        autor_foto: pub.autor_foto || null,
+        texto: pub.texto || "",
+        conteudo_id: pub.conteudo_id ? Number(pub.conteudo_id) : null,
+        material: materialCompartilhado,
+        criado_em: pub.criado_em,
+        atualizado_em: pub.atualizado_em,
+        total_curtidas: mapaCurtidas.get(idPub) || 0,
+        curtido_por_mim: minhasCurtidas.has(idPub),
+        total_comentarios: listaComentarios.length,
+        comentarios: listaComentarios,
+        ja_denunciada_por_mim: minhasDenuncias.has(idPub),
+      };
+    });
+
+    return res.json({ publicacoes: publicacoesFormatadas });
+  } catch (erro) {
+    console.error("ERRO AO LISTAR PUBLICAÇÕES DA COMUNIDADE:", erro);
+    return res.status(500).json({
+      mensagem: "Erro ao carregar as publicações da comunidade.",
+    });
+  }
+});
+
+/* =========================================
+   COMUNIDADE — CRIAR PUBLICAÇÃO (RF016)
+========================================= */
+
+app.post("/api/comunidade/publicacoes", async (req, res) => {
+  try {
+    const professorId = Number(req.body.professor_id);
+    const texto = String(req.body.texto || "").trim();
+    const conteudoIdBruto = req.body.conteudo_id;
+    const conteudoId =
+      conteudoIdBruto !== undefined &&
+      conteudoIdBruto !== null &&
+      conteudoIdBruto !== ""
+        ? Number(conteudoIdBruto)
+        : null;
+
+    if (!Number.isInteger(professorId) || professorId <= 0) {
+      return res.status(400).json({ mensagem: "Professor inválido." });
+    }
+
+    const professor = await buscarUsuarioPorPerfil(professorId, 1);
+    if (!professor) {
+      return res.status(403).json({
+        mensagem: "Apenas professores podem publicar na comunidade.",
+      });
+    }
+
+    if (!texto && !conteudoId) {
+      return res.status(400).json({
+        mensagem: "Escreva uma mensagem ou selecione um material de apoio para publicar.",
+      });
+    }
+
+    if (texto.length > 3000) {
+      return res.status(400).json({
+        mensagem: "O texto da publicação não pode ultrapassar 3000 caracteres.",
+      });
+    }
+
+    let materialCompartilhado = null;
+    if (conteudoId !== null) {
+      if (!Number.isInteger(conteudoId) || conteudoId <= 0) {
+        return res.status(400).json({ mensagem: "Material de apoio inválido." });
+      }
+
+      const [materiais] = await pool.query(
+        `SELECT id_conteudo, titulo, arquivo_url
+         FROM conteudo
+         WHERE id_conteudo = ? AND status = 'publicado'
+         LIMIT 1`,
+        [conteudoId]
+      );
+
+      if (materiais.length === 0) {
+        return res.status(404).json({
+          mensagem: "Material de apoio publicado não encontrado.",
+        });
+      }
+
+      const [cats] = await pool.query(
+        `SELECT cat.id_categoria, cat.nome
+         FROM conteudo_categoria cc
+         INNER JOIN categoria cat ON cat.id_categoria = cc.categoria_id
+         WHERE cc.conteudo_id = ?
+         ORDER BY cat.nome ASC`,
+        [conteudoId]
+      );
+
+      materialCompartilhado = {
+        id_conteudo: Number(materiais[0].id_conteudo),
+        titulo: materiais[0].titulo,
+        arquivo_url: materiais[0].arquivo_url || null,
+        categorias: cats,
+      };
+    }
+
+    const [resultado] = await pool.query(
+      `INSERT INTO publicacao_comunidade (professor_id, conteudo_id, texto)
+       VALUES (?, ?, ?)`,
+      [professorId, conteudoId, texto || null]
+    );
+
+    await registrarHistorico(professorId, "Criou uma publicação na comunidade");
+
+    const [criadas] = await pool.query(
+      `SELECT id_publicacao, professor_id, conteudo_id, texto, criado_em, atualizado_em
+       FROM publicacao_comunidade
+       WHERE id_publicacao = ?
+       LIMIT 1`,
+      [resultado.insertId]
+    );
+
+    const pub = criadas[0];
+
+    return res.status(201).json({
+      mensagem: "Publicação criada com sucesso!",
+      publicacao: {
+        id_publicacao: Number(pub.id_publicacao),
+        professor_id: professorId,
+        autor_nome: professor.nome,
+        autor_foto: professor.foto_perfil || null,
+        texto: pub.texto || "",
+        conteudo_id: conteudoId,
+        material: materialCompartilhado,
+        criado_em: pub.criado_em,
+        atualizado_em: pub.atualizado_em,
+        total_curtidas: 0,
+        curtido_por_mim: false,
+        total_comentarios: 0,
+        comentarios: [],
+        ja_denunciada_por_mim: false,
+      },
+    });
+  } catch (erro) {
+    console.error("ERRO AO CRIAR PUBLICAÇÃO:", erro);
+    return res.status(500).json({
+      mensagem: "Erro ao criar a publicação na comunidade.",
+    });
+  }
+});
+
+/* =========================================
+   COMUNIDADE — EXCLUIR PUBLICAÇÃO (RF016)
+========================================= */
+
+app.delete("/api/comunidade/publicacoes/:id", async (req, res) => {
+  try {
+    const publicacaoId = Number(req.params.id);
+    const professorId = Number(req.query.professor_id);
+
+    if (
+      !Number.isInteger(publicacaoId) ||
+      publicacaoId <= 0 ||
+      !Number.isInteger(professorId) ||
+      professorId <= 0
+    ) {
+      return res.status(400).json({
+        mensagem: "Publicação ou professor inválido.",
+      });
+    }
+
+    const [existentes] = await pool.query(
+      `SELECT id_publicacao, professor_id
+       FROM publicacao_comunidade
+       WHERE id_publicacao = ?
+       LIMIT 1`,
+      [publicacaoId]
+    );
+
+    if (existentes.length === 0) {
+      return res.status(404).json({
+        mensagem: "Publicação não encontrada.",
+      });
+    }
+
+    if (Number(existentes[0].professor_id) !== professorId) {
+      return res.status(403).json({
+        mensagem: "Você só pode excluir suas próprias publicações.",
+      });
+    }
+
+    await pool.query(
+      `DELETE FROM publicacao_comunidade WHERE id_publicacao = ? AND professor_id = ?`,
+      [publicacaoId, professorId]
+    );
+
+    await registrarHistorico(professorId, "Excluiu uma publicação da comunidade");
+
+    return res.json({
+      mensagem: "Publicação excluída com sucesso!",
+    });
+  } catch (erro) {
+    console.error("ERRO AO EXCLUIR PUBLICAÇÃO:", erro);
+    return res.status(500).json({
+      mensagem: "Erro ao excluir a publicação.",
+    });
+  }
+});
+
+/* =========================================
+   COMUNIDADE — CURTIR / DESCURTIR (RF018)
+========================================= */
+
+app.post("/api/comunidade/publicacoes/:id/curtir", async (req, res) => {
+  try {
+    const publicacaoId = Number(req.params.id);
+    const professorId = Number(req.body.professor_id);
+
+    if (
+      !Number.isInteger(publicacaoId) ||
+      publicacaoId <= 0 ||
+      !Number.isInteger(professorId) ||
+      professorId <= 0
+    ) {
+      return res.status(400).json({ mensagem: "Dados inválidos para curtida." });
+    }
+
+    const professor = await buscarUsuarioPorPerfil(professorId, 1);
+    if (!professor) {
+      return res.status(403).json({
+        mensagem: "Apenas professores podem curtir publicações.",
+      });
+    }
+
+    const [pubs] = await pool.query(
+      `SELECT id_publicacao FROM publicacao_comunidade WHERE id_publicacao = ? LIMIT 1`,
+      [publicacaoId]
+    );
+
+    if (pubs.length === 0) {
+      return res.status(404).json({ mensagem: "Publicação não encontrada." });
+    }
+
+    const [curtidas] = await pool.query(
+      `SELECT publicacao_id
+       FROM curtida_publicacao
+       WHERE publicacao_id = ? AND professor_id = ?
+       LIMIT 1`,
+      [publicacaoId, professorId]
+    );
+
+    let curtida = false;
+    if (curtidas.length > 0) {
+      await pool.query(
+        `DELETE FROM curtida_publicacao WHERE publicacao_id = ? AND professor_id = ?`,
+        [publicacaoId, professorId]
+      );
+      curtida = false;
+    } else {
+      await pool.query(
+        `INSERT INTO curtida_publicacao (publicacao_id, professor_id) VALUES (?, ?)`,
+        [publicacaoId, professorId]
+      );
+      curtida = true;
+    }
+
+    const [contagem] = await pool.query(
+      `SELECT COUNT(*) AS total FROM curtida_publicacao WHERE publicacao_id = ?`,
+      [publicacaoId]
+    );
+
+    return res.json({
+      mensagem: curtida ? "Publicação curtida!" : "Curtida removida.",
+      curtida,
+      total_curtidas: Number(contagem[0]?.total || 0),
+    });
+  } catch (erro) {
+    console.error("ERRO AO CURTIR PUBLICAÇÃO:", erro);
+    return res.status(500).json({
+      mensagem: "Erro ao registrar curtida.",
+    });
+  }
+});
+
+/* =========================================
+   COMUNIDADE — COMENTAR PUBLICAÇÃO (RF018)
+========================================= */
+
+app.post("/api/comunidade/publicacoes/:id/comentarios", async (req, res) => {
+  try {
+    const publicacaoId = Number(req.params.id);
+    const professorId = Number(req.body.professor_id);
+    const texto = String(req.body.texto || "").trim();
+
+    if (
+      !Number.isInteger(publicacaoId) ||
+      publicacaoId <= 0 ||
+      !Number.isInteger(professorId) ||
+      professorId <= 0
+    ) {
+      return res.status(400).json({ mensagem: "Dados inválidos para comentário." });
+    }
+
+    if (!texto) {
+      return res.status(400).json({ mensagem: "Escreva um comentário antes de enviar." });
+    }
+
+    if (texto.length > 1500) {
+      return res.status(400).json({
+        mensagem: "O comentário não pode ultrapassar 1500 caracteres.",
+      });
+    }
+
+    const professor = await buscarUsuarioPorPerfil(professorId, 1);
+    if (!professor) {
+      return res.status(403).json({
+        mensagem: "Apenas professores podem comentar publicações.",
+      });
+    }
+
+    const [pubs] = await pool.query(
+      `SELECT id_publicacao FROM publicacao_comunidade WHERE id_publicacao = ? LIMIT 1`,
+      [publicacaoId]
+    );
+
+    if (pubs.length === 0) {
+      return res.status(404).json({ mensagem: "Publicação não encontrada." });
+    }
+
+    const [resultado] = await pool.query(
+      `INSERT INTO comentario_publicacao (publicacao_id, professor_id, texto)
+       VALUES (?, ?, ?)`,
+      [publicacaoId, professorId, texto]
+    );
+
+    const [comentarios] = await pool.query(
+      `SELECT
+         cm.id_comentario,
+         cm.publicacao_id,
+         cm.professor_id,
+         cm.texto,
+         cm.criado_em,
+         u.nome AS autor_nome,
+         u.foto_perfil AS autor_foto
+       FROM comentario_publicacao cm
+       INNER JOIN usuario u ON u.id_usuario = cm.professor_id
+       WHERE cm.id_comentario = ?
+       LIMIT 1`,
+      [resultado.insertId]
+    );
+
+    return res.status(201).json({
+      mensagem: "Comentário adicionado com sucesso!",
+      comentario: comentarios[0],
+    });
+  } catch (erro) {
+    console.error("ERRO AO COMENTAR PUBLICAÇÃO:", erro);
+    return res.status(500).json({
+      mensagem: "Erro ao publicar comentário.",
+    });
+  }
+});
+
+/* =========================================
+   COMUNIDADE — EXCLUIR PRÓPRIO COMENTÁRIO
+========================================= */
+
+app.delete("/api/comunidade/comentarios/:id", async (req, res) => {
+  try {
+    const comentarioId = Number(req.params.id);
+    const professorId = Number(req.query.professor_id);
+
+    if (
+      !Number.isInteger(comentarioId) ||
+      comentarioId <= 0 ||
+      !Number.isInteger(professorId) ||
+      professorId <= 0
+    ) {
+      return res.status(400).json({ mensagem: "Comentário ou professor inválido." });
+    }
+
+    const [existentes] = await pool.query(
+      `SELECT id_comentario, professor_id
+       FROM comentario_publicacao
+       WHERE id_comentario = ?
+       LIMIT 1`,
+      [comentarioId]
+    );
+
+    if (existentes.length === 0) {
+      return res.status(404).json({ mensagem: "Comentário não encontrado." });
+    }
+
+    if (Number(existentes[0].professor_id) !== professorId) {
+      return res.status(403).json({
+        mensagem: "Você só pode excluir seus próprios comentários.",
+      });
+    }
+
+    await pool.query(
+      `DELETE FROM comentario_publicacao WHERE id_comentario = ? AND professor_id = ?`,
+      [comentarioId, professorId]
+    );
+
+    return res.json({ mensagem: "Comentário excluído com sucesso!" });
+  } catch (erro) {
+    console.error("ERRO AO EXCLUIR COMENTÁRIO:", erro);
+    return res.status(500).json({
+      mensagem: "Erro ao excluir o comentário.",
+    });
+  }
+});
+
+/* =========================================
+   COMUNIDADE — DENUNCIAR PUBLICAÇÃO (RF017)
+========================================= */
+
+app.post("/api/comunidade/publicacoes/:id/denunciar", async (req, res) => {
+  try {
+    const publicacaoId = Number(req.params.id);
+    const professorId = Number(req.body.professor_id);
+    const motivo = String(req.body.motivo || "").trim();
+
+    if (
+      !Number.isInteger(publicacaoId) ||
+      publicacaoId <= 0 ||
+      !Number.isInteger(professorId) ||
+      professorId <= 0
+    ) {
+      return res.status(400).json({ mensagem: "Dados inválidos para denúncia." });
+    }
+
+    if (!motivo) {
+      return res.status(400).json({
+        mensagem: "Informe o motivo da denúncia.",
+      });
+    }
+
+    if (motivo.length > 255) {
+      return res.status(400).json({
+        mensagem: "O motivo da denúncia não pode ultrapassar 255 caracteres.",
+      });
+    }
+
+    const professor = await buscarUsuarioPorPerfil(professorId, 1);
+    if (!professor) {
+      return res.status(403).json({
+        mensagem: "Apenas professores podem denunciar publicações.",
+      });
+    }
+
+    const [pubs] = await pool.query(
+      `SELECT id_publicacao, professor_id
+       FROM publicacao_comunidade
+       WHERE id_publicacao = ?
+       LIMIT 1`,
+      [publicacaoId]
+    );
+
+    if (pubs.length === 0) {
+      return res.status(404).json({ mensagem: "Publicação não encontrada." });
+    }
+
+    if (Number(pubs[0].professor_id) === professorId) {
+      return res.status(400).json({
+        mensagem: "Você não pode denunciar sua própria publicação.",
+      });
+    }
+
+    const [jaDenunciou] = await pool.query(
+      `SELECT id_denuncia
+       FROM denuncia_publicacao
+       WHERE publicacao_id = ? AND professor_denunciante_id = ?
+       LIMIT 1`,
+      [publicacaoId, professorId]
+    );
+
+    if (jaDenunciou.length > 0) {
+      return res.status(409).json({
+        mensagem: "Você já denunciou esta publicação.",
+      });
+    }
+
+    await pool.query(
+      `INSERT INTO denuncia_publicacao
+         (publicacao_id, professor_denunciante_id, motivo, status)
+       VALUES (?, ?, ?, 'pendente')`,
+      [publicacaoId, professorId, motivo]
+    );
+
+    return res.status(201).json({
+      mensagem: "Denúncia enviada para análise do administrador.",
+    });
+  } catch (erro) {
+    console.error("ERRO AO DENUNCIAR PUBLICAÇÃO:", erro);
+    return res.status(500).json({
+      mensagem: "Erro ao registrar a denúncia.",
+    });
+  }
+});
+
+/* =========================================
+   ADMINISTRAÇÃO — DENÚNCIAS DA COMUNIDADE
+========================================= */
+
+app.get("/api/admin/denuncias", async (req, res) => {
+  try {
+    const administradorId = Number(req.query.administrador_id);
+
+    if (!Number.isInteger(administradorId) || administradorId <= 0) {
+      return res.status(400).json({ mensagem: "Administrador inválido." });
+    }
+
+    const admin = await buscarUsuarioPorPerfil(administradorId, 2);
+    if (!admin) {
+      return res.status(403).json({
+        mensagem: "Apenas administradores podem visualizar denúncias.",
+      });
+    }
+
+    const [denuncias] = await pool.query(
+      `SELECT
+         d.id_denuncia,
+         d.publicacao_id,
+         d.professor_denunciante_id,
+         d.motivo,
+         d.status,
+         d.administrador_id,
+         d.analisado_em,
+         d.criado_em AS denuncia_criada_em,
+         denunciante.nome AS denunciante_nome,
+         p.professor_id AS autor_id,
+         p.texto AS publicacao_texto,
+         p.conteudo_id AS publicacao_conteudo_id,
+         p.criado_em AS publicacao_criada_em,
+         autor.nome AS autor_nome,
+         autor.foto_perfil AS autor_foto,
+         c.titulo AS material_titulo,
+         c.arquivo_url AS material_arquivo,
+         adm.nome AS administrador_nome
+       FROM denuncia_publicacao d
+       INNER JOIN publicacao_comunidade p ON p.id_publicacao = d.publicacao_id
+       INNER JOIN usuario autor ON autor.id_usuario = p.professor_id
+       INNER JOIN usuario denunciante ON denunciante.id_usuario = d.professor_denunciante_id
+       LEFT JOIN conteudo c ON c.id_conteudo = p.conteudo_id
+       LEFT JOIN usuario adm ON adm.id_usuario = d.administrador_id
+       ORDER BY
+         CASE WHEN d.status = 'pendente' THEN 0 ELSE 1 END,
+         d.criado_em DESC`
+    );
+
+    const totalPendentes = denuncias.filter((d) => d.status === "pendente").length;
+
+    return res.json({
+      denuncias,
+      total_pendentes: totalPendentes,
+    });
+  } catch (erro) {
+    console.error("ERRO AO LISTAR DENÚNCIAS:", erro);
+    return res.status(500).json({
+      mensagem: "Erro ao carregar as denúncias da comunidade.",
+    });
+  }
+});
+
+const resolverDenunciaHandler = async (req, res) => {
+  let conexao;
+
+  try {
+    const denunciaId = Number(req.params.id);
+    const administradorId = Number(req.body?.administrador_id || req.query.administrador_id);
+    const acao = String(req.body?.acao || "").trim().toLowerCase();
+
+    if (
+      !Number.isInteger(denunciaId) ||
+      denunciaId <= 0 ||
+      !Number.isInteger(administradorId) ||
+      administradorId <= 0
+    ) {
+      return res.status(400).json({ mensagem: "Denúncia ou administrador inválido." });
+    }
+
+    if (acao !== "excluir" && acao !== "manter") {
+      return res.status(400).json({
+        mensagem: "Ação inválida. Escolha entre manter ou excluir a publicação.",
+      });
+    }
+
+    const admin = await buscarUsuarioPorPerfil(administradorId, 2);
+    if (!admin) {
+      return res.status(403).json({
+        mensagem: "Apenas administradores podem analisar denúncias.",
+      });
+    }
+
+    conexao = await pool.getConnection();
+    await conexao.beginTransaction();
+
+    const [denuncias] = await conexao.query(
+      `SELECT id_denuncia, publicacao_id, status
+       FROM denuncia_publicacao
+       WHERE id_denuncia = ?
+       FOR UPDATE`,
+      [denunciaId]
+    );
+
+    if (denuncias.length === 0) {
+      await conexao.rollback();
+      return res.status(404).json({ mensagem: "Denúncia não encontrada." });
+    }
+
+    const publicacaoId = Number(denuncias[0].publicacao_id);
+
+    if (acao === "excluir") {
+      await conexao.query(
+        `DELETE FROM publicacao_comunidade WHERE id_publicacao = ?`,
+        [publicacaoId]
+      );
+      await conexao.commit();
+      return res.json({
+        mensagem: "Publicação excluída da comunidade com sucesso!",
+        acao: "excluir",
+      });
+    }
+
+    await conexao.query(
+      `UPDATE denuncia_publicacao
+       SET status = 'mantida',
+           administrador_id = ?,
+           analisado_em = NOW()
+       WHERE publicacao_id = ? AND status = 'pendente'`,
+      [administradorId, publicacaoId]
+    );
+
+    await conexao.commit();
+    return res.json({
+      mensagem: "Publicação mantida na comunidade.",
+      acao: "manter",
+    });
+  } catch (erro) {
+    if (conexao) await conexao.rollback();
+    console.error("ERRO AO RESOLVER DENÚNCIA:", erro);
+    return res.status(500).json({
+      mensagem: "Erro ao processar a análise da denúncia.",
+    });
+  } finally {
+    if (conexao) conexao.release();
+  }
+};
+
+app.post("/api/admin/denuncias/:id/resolver", resolverDenunciaHandler);
+app.put("/api/admin/denuncias/:id/resolver", resolverDenunciaHandler);
+app.patch("/api/admin/denuncias/:id/resolver", resolverDenunciaHandler);
+
+/* =========================================
    INICIAR SERVIDOR
 ========================================= */
 
-app.listen(PORT, () => {
-  console.log("");
-  console.log("======================================");
-  console.log("          SITEA - BACKEND");
-  console.log("======================================");
-  console.log(`Servidor rodando em http://localhost:${PORT}`);
-  console.log("======================================");
-  console.log("");
+garantirTabelasComunidade().finally(() => {
+  app.listen(PORT, () => {
+    console.log("");
+    console.log("======================================");
+    console.log("          SITEA - BACKEND");
+    console.log("======================================");
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
+    console.log("======================================");
+    console.log("");
+  });
 });

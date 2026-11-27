@@ -290,6 +290,21 @@
   min-width: 0;
 }
 
+.administrador-badge-pendentes {
+  margin-left: auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: #ef4444;
+  color: #ffffff !important;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+[data-theme="claro"] .administrador-badge-pendentes {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
 /* ========================================
    HOVER
 ======================================== */

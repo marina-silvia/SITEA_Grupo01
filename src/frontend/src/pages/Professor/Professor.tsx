@@ -4,6 +4,7 @@ import {
   UsersRound,
   ClipboardList,
   BookOpen,
+  MessagesSquare,
   History as HistoryIcon,
   Settings,
   LogOut,
@@ -17,6 +18,7 @@ import logoSitea from '../../../logos-sitea/icon-1.png'
 import Alunos from './Alunos/Alunos'
 import Registros from './Registros/Registros'
 import Material from './Material/Material'
+import Comunidade from './Comunidade/Comunidade'
 import Historico from './Historico/Historico'
 import Perfil from './Perfil/Perfil'
 
@@ -44,6 +46,7 @@ type PaginaAtiva =
   | 'alunos'
   | 'registros'
   | 'material'
+  | 'comunidade'
   | 'historico'
   | 'perfil'
 
@@ -526,6 +529,14 @@ function Professor({
       case 'material':
         return <Material materialInicialId={materialIdAberto} />
 
+      case 'comunidade':
+        return (
+          <Comunidade
+            usuario={usuario}
+            onAbrirMaterial={abrirMaterialDireto}
+          />
+        )
+
       case 'historico':
         return <Historico usuario={usuario} />
 
@@ -630,6 +641,16 @@ const fotoPerfil = usuario.foto_perfil?.trim()
           >
             <BookOpen className="menu-icon" size={23} strokeWidth={1.8} />
             <span>Material de apoio</span>
+          </button>
+
+          <button
+            type="button"
+            className={`menu-item ${paginaAtiva === 'comunidade' ? 'active' : ''}`}
+            onClick={() => abrirPagina('comunidade')}
+            aria-current={paginaAtiva === 'comunidade' ? 'page' : undefined}
+          >
+            <MessagesSquare className="menu-icon" size={23} strokeWidth={1.8} />
+            <span>Comunidade</span>
           </button>
 
           <button

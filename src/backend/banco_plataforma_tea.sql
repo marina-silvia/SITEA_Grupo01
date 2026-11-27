@@ -264,4 +264,65 @@ INSERT INTO `usuario` (`id_usuario`, `perfil_id`, `nome`, `email`, `senha`, `fot
   (2, 2, 'Marina', 'Marina@admin', '$2b$10$48Tvx0HH1IuBZFBnchtq.uqd/x/WQlGAQzJKCgFNlsvaygD/Rwqba', NULL, '2026-10-04 21:16:55', '2026-10-04 21:16:55'),
   (3, 1, 'Silvia', 'silvia@gmail.com', '$2b$10$GOuQN6z3yqM2w6Fawo9zSuEuWBS/7CIg3wP4HmDMcrXbXEUH/AHT2', '/uploads/perfis/perfil-1792005084352-362050354.jpg', '2026-10-14 12:37:53', '2026-10-14 19:11:55');
 
+DROP TABLE IF EXISTS `denuncia_publicacao`;
+DROP TABLE IF EXISTS `comentario_publicacao`;
+DROP TABLE IF EXISTS `curtida_publicacao`;
+DROP TABLE IF EXISTS `publicacao_comunidade`;
+
+CREATE TABLE `publicacao_comunidade` (
+  `id_publicacao` int(11) NOT NULL AUTO_INCREMENT,
+  `professor_id` int(11) NOT NULL,
+  `conteudo_id` int(11) DEFAULT NULL,
+  `texto` text DEFAULT NULL,
+  `criado_em` timestamp NULL DEFAULT current_timestamp(),
+  `atualizado_em` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id_publicacao`),
+  KEY `fk_publicacao_professor` (`professor_id`),
+  KEY `fk_publicacao_conteudo` (`conteudo_id`),
+  CONSTRAINT `fk_publicacao_conteudo` FOREIGN KEY (`conteudo_id`) REFERENCES `conteudo` (`id_conteudo`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `fk_publicacao_professor` FOREIGN KEY (`professor_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `curtida_publicacao` (
+  `publicacao_id` int(11) NOT NULL,
+  `professor_id` int(11) NOT NULL,
+  `criado_em` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`publicacao_id`,`professor_id`),
+  KEY `fk_curtida_professor` (`professor_id`),
+  CONSTRAINT `fk_curtida_professor` FOREIGN KEY (`professor_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_curtida_publicacao` FOREIGN KEY (`publicacao_id`) REFERENCES `publicacao_comunidade` (`id_publicacao`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `comentario_publicacao` (
+  `id_comentario` int(11) NOT NULL AUTO_INCREMENT,
+  `publicacao_id` int(11) NOT NULL,
+  `professor_id` int(11) NOT NULL,
+  `texto` text NOT NULL,
+  `criado_em` timestamp NULL DEFAULT current_timestamp(),
+  `atualizado_em` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id_comentario`),
+  KEY `fk_comentario_publicacao` (`publicacao_id`),
+  KEY `fk_comentario_professor` (`professor_id`),
+  CONSTRAINT `fk_comentario_professor` FOREIGN KEY (`professor_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_comentario_publicacao` FOREIGN KEY (`publicacao_id`) REFERENCES `publicacao_comunidade` (`id_publicacao`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `denuncia_publicacao` (
+  `id_denuncia` int(11) NOT NULL AUTO_INCREMENT,
+  `publicacao_id` int(11) NOT NULL,
+  `professor_denunciante_id` int(11) NOT NULL,
+  `motivo` varchar(255) NOT NULL,
+  `status` enum('pendente','mantida','excluida') NOT NULL DEFAULT 'pendente',
+  `administrador_id` int(11) DEFAULT NULL,
+  `analisado_em` timestamp NULL DEFAULT NULL,
+  `criado_em` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id_denuncia`),
+  UNIQUE KEY `uq_denuncia_publicacao_professor` (`publicacao_id`,`professor_denunciante_id`),
+  KEY `fk_denuncia_professor` (`professor_denunciante_id`),
+  KEY `fk_denuncia_administrador` (`administrador_id`),
+  CONSTRAINT `fk_denuncia_administrador` FOREIGN KEY (`administrador_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `fk_denuncia_professor` FOREIGN KEY (`professor_denunciante_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_denuncia_publicacao` FOREIGN KEY (`publicacao_id`) REFERENCES `publicacao_comunidade` (`id_publicacao`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;

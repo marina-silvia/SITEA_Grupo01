@@ -1,6 +1,6 @@
 -- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 --
--- Host: 127.0.0.1    Database: plataforma_tea
+-- Host: localhost    Database: plataforma_tea
 -- ------------------------------------------------------
 -- Server version	8.0.46
 
@@ -103,6 +103,38 @@ INSERT INTO `categoria` VALUES (2,'Comunicação',NULL),(3,'Crises',NULL),(4,'TE
 UNLOCK TABLES;
 
 --
+-- Table structure for table `comentario_publicacao`
+--
+
+DROP TABLE IF EXISTS `comentario_publicacao`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `comentario_publicacao` (
+  `id_comentario` int NOT NULL AUTO_INCREMENT,
+  `publicacao_id` int NOT NULL,
+  `professor_id` int NOT NULL,
+  `texto` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `criado_em` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `atualizado_em` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_comentario`),
+  KEY `fk_comentario_publicacao` (`publicacao_id`),
+  KEY `fk_comentario_professor` (`professor_id`),
+  CONSTRAINT `fk_comentario_professor` FOREIGN KEY (`professor_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_comentario_publicacao` FOREIGN KEY (`publicacao_id`) REFERENCES `publicacao_comunidade` (`id_publicacao`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `comentario_publicacao`
+--
+
+LOCK TABLES `comentario_publicacao` WRITE;
+/*!40000 ALTER TABLE `comentario_publicacao` DISABLE KEYS */;
+INSERT INTO `comentario_publicacao` VALUES (2,5,5,'nu quidito','2026-11-27 01:22:34','2026-11-27 01:22:34');
+/*!40000 ALTER TABLE `comentario_publicacao` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `conteudo`
 --
 
@@ -162,6 +194,69 @@ INSERT INTO `conteudo_categoria` VALUES (12,3),(13,3),(11,4);
 UNLOCK TABLES;
 
 --
+-- Table structure for table `curtida_publicacao`
+--
+
+DROP TABLE IF EXISTS `curtida_publicacao`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `curtida_publicacao` (
+  `publicacao_id` int NOT NULL,
+  `professor_id` int NOT NULL,
+  `criado_em` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`publicacao_id`,`professor_id`),
+  KEY `fk_curtida_professor` (`professor_id`),
+  CONSTRAINT `fk_curtida_professor` FOREIGN KEY (`professor_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_curtida_publicacao` FOREIGN KEY (`publicacao_id`) REFERENCES `publicacao_comunidade` (`id_publicacao`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `curtida_publicacao`
+--
+
+LOCK TABLES `curtida_publicacao` WRITE;
+/*!40000 ALTER TABLE `curtida_publicacao` DISABLE KEYS */;
+/*!40000 ALTER TABLE `curtida_publicacao` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `denuncia_publicacao`
+--
+
+DROP TABLE IF EXISTS `denuncia_publicacao`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `denuncia_publicacao` (
+  `id_denuncia` int NOT NULL AUTO_INCREMENT,
+  `publicacao_id` int NOT NULL,
+  `professor_denunciante_id` int NOT NULL,
+  `motivo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` enum('pendente','mantida','excluida') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pendente',
+  `administrador_id` int DEFAULT NULL,
+  `analisado_em` timestamp NULL DEFAULT NULL,
+  `criado_em` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_denuncia`),
+  UNIQUE KEY `uq_denuncia_publicacao_professor` (`publicacao_id`,`professor_denunciante_id`),
+  KEY `fk_denuncia_professor` (`professor_denunciante_id`),
+  KEY `fk_denuncia_administrador` (`administrador_id`),
+  CONSTRAINT `fk_denuncia_administrador` FOREIGN KEY (`administrador_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `fk_denuncia_professor` FOREIGN KEY (`professor_denunciante_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_denuncia_publicacao` FOREIGN KEY (`publicacao_id`) REFERENCES `publicacao_comunidade` (`id_publicacao`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `denuncia_publicacao`
+--
+
+LOCK TABLES `denuncia_publicacao` WRITE;
+/*!40000 ALTER TABLE `denuncia_publicacao` DISABLE KEYS */;
+INSERT INTO `denuncia_publicacao` VALUES (3,5,5,'Linguagem ofensiva ou desrespeitosa','mantida',2,'2026-11-27 00:13:51','2026-11-27 00:13:42'),(5,7,5,'Divulgação ou spam fora do tema','pendente',NULL,NULL,'2026-11-27 01:31:11');
+/*!40000 ALTER TABLE `denuncia_publicacao` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `favorito`
 --
 
@@ -203,7 +298,7 @@ CREATE TABLE `historico_atividade` (
   PRIMARY KEY (`id_historico`),
   KEY `fk_historico_professor` (`professor_id`),
   CONSTRAINT `fk_historico_professor` FOREIGN KEY (`professor_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -212,7 +307,7 @@ CREATE TABLE `historico_atividade` (
 
 LOCK TABLES `historico_atividade` WRITE;
 /*!40000 ALTER TABLE `historico_atividade` DISABLE KEYS */;
-INSERT INTO `historico_atividade` VALUES (1,1,'Criou um registro para o aluno #6.','2026-10-11 21:55:53'),(2,1,'Excluiu o registro #2.','2026-10-11 21:56:44'),(3,1,'Criou um registro para o aluno #6.','2026-10-14 11:07:58'),(4,1,'Criou um registro para o aluno #7.','2026-10-14 18:16:54'),(5,1,'Editou o registro #4 do aluno #7.','2026-10-14 18:17:16'),(6,1,'Criou um registro para o aluno #7.','2026-10-14 18:17:55'),(7,3,'Criou um registro para o aluno #9.','2026-10-15 18:55:27'),(8,3,'Excluiu o registro #6.','2026-10-15 18:56:11'),(9,3,'Criou um registro para o aluno #9.','2026-10-15 19:00:33'),(10,1,'Criou um registro para o aluno #6.','2026-10-15 23:59:48'),(11,1,'Criou um registro para o aluno #1.','2026-10-16 03:09:09'),(12,1,'Dados do aluno Marina atualizados','2026-10-16 04:16:13'),(13,1,'Novo aluno bgc cadastrado','2026-10-16 04:16:38'),(14,1,'Novo registro para bgc','2026-10-16 04:16:57'),(15,1,'Aluno bgc excluído','2026-11-22 18:12:32');
+INSERT INTO `historico_atividade` VALUES (1,1,'Criou um registro para o aluno #6.','2026-10-11 21:55:53'),(2,1,'Excluiu o registro #2.','2026-10-11 21:56:44'),(3,1,'Criou um registro para o aluno #6.','2026-10-14 11:07:58'),(4,1,'Criou um registro para o aluno #7.','2026-10-14 18:16:54'),(5,1,'Editou o registro #4 do aluno #7.','2026-10-14 18:17:16'),(6,1,'Criou um registro para o aluno #7.','2026-10-14 18:17:55'),(7,3,'Criou um registro para o aluno #9.','2026-10-15 18:55:27'),(8,3,'Excluiu o registro #6.','2026-10-15 18:56:11'),(9,3,'Criou um registro para o aluno #9.','2026-10-15 19:00:33'),(10,1,'Criou um registro para o aluno #6.','2026-10-15 23:59:48'),(11,1,'Criou um registro para o aluno #1.','2026-10-16 03:09:09'),(12,1,'Dados do aluno Marina atualizados','2026-10-16 04:16:13'),(13,1,'Novo aluno bgc cadastrado','2026-10-16 04:16:38'),(14,1,'Novo registro para bgc','2026-10-16 04:16:57'),(15,1,'Aluno bgc excluído','2026-11-22 18:12:32'),(19,1,'Criou uma publicação na comunidade','2026-11-27 00:02:44'),(20,1,'Criou uma publicação na comunidade','2026-11-27 00:09:34'),(21,1,'Excluiu uma publicação da comunidade','2026-11-27 00:10:17'),(22,1,'Excluiu uma publicação da comunidade','2026-11-27 00:10:19'),(23,1,'Criou uma publicação na comunidade','2026-11-27 00:10:33'),(24,5,'Criou uma publicação na comunidade','2026-11-27 01:25:26'),(25,1,'Criou uma publicação na comunidade','2026-11-27 01:31:02');
 /*!40000 ALTER TABLE `historico_atividade` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -303,6 +398,38 @@ CREATE TABLE `pontuacao_questionario` (
 LOCK TABLES `pontuacao_questionario` WRITE;
 /*!40000 ALTER TABLE `pontuacao_questionario` DISABLE KEYS */;
 /*!40000 ALTER TABLE `pontuacao_questionario` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `publicacao_comunidade`
+--
+
+DROP TABLE IF EXISTS `publicacao_comunidade`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `publicacao_comunidade` (
+  `id_publicacao` int NOT NULL AUTO_INCREMENT,
+  `professor_id` int NOT NULL,
+  `conteudo_id` int DEFAULT NULL,
+  `texto` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `criado_em` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `atualizado_em` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_publicacao`),
+  KEY `fk_publicacao_professor` (`professor_id`),
+  KEY `fk_publicacao_conteudo` (`conteudo_id`),
+  CONSTRAINT `fk_publicacao_conteudo` FOREIGN KEY (`conteudo_id`) REFERENCES `conteudo` (`id_conteudo`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `fk_publicacao_professor` FOREIGN KEY (`professor_id`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `publicacao_comunidade`
+--
+
+LOCK TABLES `publicacao_comunidade` WRITE;
+/*!40000 ALTER TABLE `publicacao_comunidade` DISABLE KEYS */;
+INSERT INTO `publicacao_comunidade` VALUES (5,1,NULL,'helou','2026-11-27 00:10:33','2026-11-27 00:10:33'),(7,1,NULL,'mnfnm','2026-11-27 01:31:02','2026-11-27 01:31:02');
+/*!40000 ALTER TABLE `publicacao_comunidade` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -473,7 +600,7 @@ CREATE TABLE `usuario` (
   UNIQUE KEY `email` (`email`),
   KEY `fk_usuario_perfil` (`perfil_id`),
   CONSTRAINT `fk_usuario_perfil` FOREIGN KEY (`perfil_id`) REFERENCES `perfil` (`id_perfil`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -482,7 +609,7 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
-INSERT INTO `usuario` VALUES (1,1,'Marina','teste@gmail.com','$2b$10$yO0S2wYSV2TsKItuaLaLWOpz8wkpDfjCrF3dn3uOTCY69hgFipu/.','/uploads/perfis/perfil-1792005067817-918389007.png','2026-10-04 20:02:32','2026-10-16 03:30:12'),(2,2,'Marina','Marina@admin','$2b$10$48Tvx0HH1IuBZFBnchtq.uqd/x/WQlGAQzJKCgFNlsvaygD/Rwqba',NULL,'2026-10-04 21:16:55','2026-10-04 21:16:55'),(3,2,'Silvia','silvia@gmail.com','$2b$10$GOuQN6z3yqM2w6Fawo9zSuEuWBS/7CIg3wP4HmDMcrXbXEUH/AHT2','/uploads/perfis/perfil-1792005084352-362050354.jpg','2026-10-14 12:37:53','2026-10-16 04:25:28');
+INSERT INTO `usuario` VALUES (1,1,'Marina','teste@gmail.com','$2b$10$yO0S2wYSV2TsKItuaLaLWOpz8wkpDfjCrF3dn3uOTCY69hgFipu/.','/uploads/perfis/perfil-1792005067817-918389007.png','2026-10-04 20:02:32','2026-10-16 03:30:12'),(2,2,'Marina','Marina@admin','$2b$10$48Tvx0HH1IuBZFBnchtq.uqd/x/WQlGAQzJKCgFNlsvaygD/Rwqba',NULL,'2026-10-04 21:16:55','2026-10-04 21:16:55'),(3,2,'Silvia','silvia@gmail.com','$2b$10$GOuQN6z3yqM2w6Fawo9zSuEuWBS/7CIg3wP4HmDMcrXbXEUH/AHT2','/uploads/perfis/perfil-1792005084352-362050354.jpg','2026-10-14 12:37:53','2026-10-16 04:25:28'),(5,1,'chaejun','chaejun@gmail.com','$2b$10$wn6FGgSyXGWxi/fuOtUPB.g/kC8248.Pk8/lL4.jSVVfRdEjZ.gTi',NULL,'2026-11-27 00:12:54','2026-11-27 00:12:54'),(6,2,'hikaru','hikaru@gmail.com','$2b$10$NBD.FS5beSANy2TXbjmblOfUv9lStHY4YCmXZynlC3zu4bQzCX.Ru',NULL,'2026-11-27 01:18:55','2026-11-27 01:19:08');
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -495,4 +622,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-26 11:52:09
+-- Dump completed on 2026-11-26 23:03:20

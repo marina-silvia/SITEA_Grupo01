@@ -1,0 +1,285 @@
+.denuncias-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 32px;
+  box-sizing: border-box;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.denuncias-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.denuncias-subtitulo {
+  margin: 0;
+  color: var(--color-text-muted);
+  max-width: 720px;
+}
+
+.denuncias-abas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.denuncias-aba {
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.denuncias-aba.ativa {
+  background-color: var(--primary-a15);
+  border-color: var(--color-primary);
+  color: var(--color-primary-light);
+  font-weight: 600;
+}
+
+.denuncias-vazio {
+  padding: 48px 24px;
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+}
+
+.denuncias-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.denuncia-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.denuncia-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.denuncia-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.denuncia-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.denuncia-status.pendente {
+  background-color: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+}
+
+.denuncia-status.mantida {
+  background-color: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+}
+
+.denuncia-data {
+  color: var(--color-text-muted);
+}
+
+.denuncia-motivo-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.denuncia-motivo-box p {
+  margin: 6px 0 0;
+  color: var(--color-text);
+}
+
+.denuncia-publicacao-box {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-field);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.denuncia-publicacao-autor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.denuncia-publicacao-autor span {
+  color: var(--color-text-muted);
+}
+
+.denuncia-publicacao-texto {
+  margin: 0;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.denuncia-material-anexo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-a15);
+  border: 1px solid var(--primary-a30);
+  color: var(--color-primary-light);
+  width: fit-content;
+}
+
+.denuncia-acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.denuncia-btn-manter,
+.denuncia-btn-excluir {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  color: #ffffff;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.denuncia-btn-manter {
+  background-color: var(--color-primary);
+}
+
+.denuncia-btn-manter:hover {
+  background-color: var(--color-primary-strong);
+  transform: translateY(-1px);
+}
+
+.denuncia-btn-excluir {
+  background-color: #ef4444;
+}
+
+.denuncia-btn-excluir:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+.denuncia-analisada-info {
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   MODO CLARO
+======================================== */
+
+[data-theme="claro"] .denuncias-page {
+  background-color: #faf4fc !important;
+  color: #0f172a !important;
+}
+
+[data-theme="claro"] .denuncia-card,
+[data-theme="claro"] .denuncias-vazio,
+[data-theme="claro"] .denuncias-aba {
+  background-color: #ffffff !important;
+  border-color: #e0e7ff !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="claro"] .denuncias-aba.ativa {
+  background-color: #e0e7ff !important;
+  border-color: #6366f1 !important;
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .denuncia-publicacao-box {
+  background-color: #faf4fc !important;
+  border-color: #e0e7ff !important;
+}
+
+[data-theme="claro"] .denuncia-motivo-box {
+  background-color: #fffbeb !important;
+  border-color: #fde68a !important;
+}
+
+[data-theme="claro"] .denuncia-status.pendente,
+[data-theme="claro"] .denuncia-status.pendente span {
+  background-color: #fffbeb !important;
+  border-color: #fcd34d !important;
+  color: #b45309 !important;
+}
+
+[data-theme="claro"] .denuncia-status.mantida,
+[data-theme="claro"] .denuncia-status.mantida span {
+  background-color: #ecfdf5 !important;
+  border-color: #86efac !important;
+  color: #15803d !important;
+}
+
+[data-theme="claro"] .denuncia-material-anexo,
+[data-theme="claro"] .denuncia-material-anexo span {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #4338ca !important;
+}
+
+[data-theme="claro"] .denuncia-btn-manter,
+[data-theme="claro"] .denuncia-btn-manter span {
+  background-color: #4338ca !important;
+  color: #ffffff !important;
+}
+
+[data-theme="claro"] .denuncia-btn-excluir,
+[data-theme="claro"] .denuncia-btn-excluir span {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 600px) {
+  .denuncias-page {
+    padding: 20px 16px;
+  }
+
+  .denuncia-card {
+    padding: 18px;
+  }
+}

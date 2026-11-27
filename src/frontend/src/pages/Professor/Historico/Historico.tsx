@@ -268,7 +268,7 @@ export default function Historico({
       return '📚'
     }
 
-    return '•'
+    return '💬'
   }
 
   // =========================================

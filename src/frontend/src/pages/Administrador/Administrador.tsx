@@ -5,6 +5,7 @@ import {
   BookOpen,
   Tags,
   ClipboardList,
+  Flag,
   LogOut,
   ArrowRight,
   FolderTree,
@@ -17,6 +18,7 @@ import Categorias from './Categorias/Categorias'
 import MateriaisApoio from './MateriaisApoio/MateriaisApoio'
 import ProfessorAdimin from './ProfessorAdimin/ProfessorAdimin'
 import OpcoesRegistro from './OpcoesRegistro/OpcoesRegistro'
+import Denuncias from './Denuncias/Denuncias'
 
 interface Usuario {
   id_usuario: number
@@ -39,6 +41,7 @@ type Pagina =
   | 'materiais'
   | 'categorias'
   | 'opcoes-registro'
+  | 'denuncias'
 
 const API = 'http://localhost:3001'
 
@@ -60,6 +63,7 @@ function Administrador({
   const [materiaisInicio, setMateriaisInicio] = useState<any[]>([])
   const [categoriasInicio, setCategoriasInicio] = useState<any[]>([])
   const [opcoesInicio, setOpcoesInicio] = useState<any[]>([])
+  const [denunciasPendentes, setDenunciasPendentes] = useState<number>(0)
   const [carregandoInicio, setCarregandoInicio] = useState<boolean>(true)
   const [erroInicio, setErroInicio] = useState<string>('')
 
@@ -75,16 +79,18 @@ function Administrador({
         setCarregandoInicio(true)
         setErroInicio('')
 
-        const [resMat, resCat, resOpc] = await Promise.all([
+        const [resMat, resCat, resOpc, resDen] = await Promise.all([
           fetch(`${API}/api/materiais?administrador_id=${usuario.id_usuario}`),
           fetch(`${API}/api/categorias`),
           fetch(`${API}/api/opcoes-registro`),
+          fetch(`${API}/api/admin/denuncias?administrador_id=${usuario.id_usuario}`),
         ])
 
-        const [dadosMat, dadosCat, dadosOpc] = await Promise.all([
+        const [dadosMat, dadosCat, dadosOpc, dadosDen] = await Promise.all([
           resMat.ok ? resMat.json() : { materiais: [] },
           resCat.ok ? resCat.json() : { categorias: [] },
           resOpc.ok ? resOpc.json() : { opcoes: [] },
+          resDen.ok ? resDen.json() : { total_pendentes: 0 },
         ])
 
         if (!ativo) return
@@ -102,6 +108,7 @@ function Administrador({
         setMateriaisInicio(listaMat)
         setCategoriasInicio(listaCat)
         setOpcoesInicio(listaOpc)
+        setDenunciasPendentes(Number(dadosDen?.total_pendentes || 0))
       } catch (err) {
         console.error('Erro ao carregar dashboard admin:', err)
         if (ativo) {
@@ -131,6 +138,7 @@ function Administrador({
     materiais: 'Materiais de apoio',
     categorias: 'Categorias',
     'opcoes-registro': 'Opções de registro',
+    denuncias: 'Denúncias da Comunidade',
   }
 
   function renderizarInicio() {
@@ -139,6 +147,23 @@ function Administrador({
         {erroInicio && (
           <div className="inicio-mensagem erro" role="alert">
             <p>{erroInicio}</p>
+          </div>
+        )}
+
+        {denunciasPendentes > 0 && (
+          <div className="inicio-mensagem" role="status">
+            <p>
+              Existem <strong>{denunciasPendentes}</strong>{' '}
+              {denunciasPendentes === 1
+                ? 'publicação denunciada aguardando análise.'
+                : 'publicações denunciadas aguardando análise.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => abrirPagina('denuncias')}
+            >
+              Analisar denúncias
+            </button>
           </div>
         )}
 
@@ -309,6 +334,14 @@ function Administrador({
       case 'opcoes-registro':
         return <OpcoesRegistro />
 
+      case 'denuncias':
+        return (
+          <Denuncias
+            usuario={usuario}
+            onAtualizarTotalPendentes={setDenunciasPendentes}
+          />
+        )
+
       case 'inicio':
       default:
         return renderizarInicio()
@@ -474,6 +507,33 @@ function Administrador({
             />
 
             <span>Opções de registro</span>
+          </button>
+
+          {/* DENÚNCIAS */}
+
+          <button
+            type="button"
+            className={`administrador-menu-item ${
+              paginaAtual === 'denuncias' ? 'ativo' : ''
+            }`}
+            onClick={() => abrirPagina('denuncias')}
+            aria-current={
+              paginaAtual === 'denuncias' ? 'page' : undefined
+            }
+          >
+            <Flag
+              className="menu-icone"
+              size={23}
+              strokeWidth={1.8}
+            />
+
+            <span>Denúncias</span>
+
+            {denunciasPendentes > 0 && (
+              <span className="administrador-badge-pendentes">
+                {denunciasPendentes}
+              </span>
+            )}
           </button>
 
         </nav>

@@ -46,9 +46,8 @@ Visual Studio Code (ou outro editor de código)
 Configurar o Bancdo de Dados:
 -Abrir o XAMPP
 -Iniciar o Apache e MySQL
--Acessar o phpMyAdmin no navegador
--Criar o banco de dados plataforma_tea
--Importar o arquivo SQL no projeto para criar as tabelas necessárias
+-Abrir o MySQL Workbench e conectar-se à instância local.
+-Criar e importar o banco de dados plataforma_tea
 
 No terminal:
 Na pasta backend:
